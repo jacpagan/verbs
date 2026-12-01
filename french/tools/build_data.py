@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = json.loads((ROOT / "data/lefff-conjugations.json").read_text())
 MEANINGS = json.loads((ROOT / "data/meanings.json").read_text())
 SUBJECTS = ["je", "tu", "il/elle/on", "nous", "vous", "ils/elles"]
-ETRE = set("aller arriver descendre devenir entrer monter mourir naître partir rentrer rester retourner revenir sortir tomber venir".split())
+ETRE = set("aller arriver descendre devenir entrer intervenir monter mourir naître parvenir partir repartir rentrer rester retourner revenir sortir tomber venir".split())
 COMPOUND = {"PC": "P", "PQP": "I", "PA": "J", "FA": "F", "CP": "C", "SP": "S", "SQP": "T"}
 
 

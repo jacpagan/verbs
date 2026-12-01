@@ -179,7 +179,7 @@ select {
 
 .controls-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.3fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: 0.85rem;
 }
 
@@ -417,6 +417,12 @@ select {
 }
 
 .verb-form { display: block; line-height: 1.7; }
+.level-badge { display: inline-block; margin-left: 0.5rem; padding: 0.25rem 0.55rem; border-radius: 999px; background: var(--accent-soft); color: var(--brand); font-size: 0.8rem; letter-spacing: 0; text-transform: none; }
+.level-method { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.875rem; }
+.level-help { margin-top: 1rem; color: var(--muted); font-size: 0.875rem; line-height: 1.6; }
+.level-help summary { cursor: pointer; }
+.level-help p { max-width: 65rem; margin-bottom: 0; }
+.level-help a { color: var(--accent); }
 .usage-note { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
 .footer a { color: inherit; }
 .nav-inner nav { display: flex; gap: 1.25rem; }

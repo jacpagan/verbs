@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 function loadApp() {
   const elements = {};
-  for (const id of ['verb-search', 'roots', 'translation', 'results-meta', 'conjugations']) {
+  for (const id of ['verb-search', 'roots', 'level-filter', 'translation', 'results-meta', 'conjugations']) {
     elements[id] = {
       value: '', innerHTML: '', textContent: '', disabled: false, listeners: {},
       addEventListener(name, fn) { this.listeners[name] = fn; }
@@ -16,7 +16,7 @@ function loadApp() {
     getElementById: id => elements[id],
     addEventListener: (_, fn) => fn()
   }});
-  for (const file of ['verbs.js', 'definitions.js', 'config.js', '../../js/script.js']) {
+  for (const file of ['verbs.js', 'definitions.js', 'levels.js', 'config.js', '../../js/script.js']) {
     vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', file), 'utf8'), context);
   }
   const search = value => {
@@ -28,7 +28,7 @@ function loadApp() {
 
 test('curated verbs all have meanings and valid forms', () => {
   const { context: { verbs, definitions } } = loadApp();
-  assert.equal(Object.keys(verbs).length, 185);
+  assert.equal(Object.keys(verbs).length, 524);
   assert.deepEqual(Object.keys(verbs).sort(), Object.keys(definitions).sort());
   for (const [verb, tenses] of Object.entries(verbs)) {
     assert.ok(definitions[verb].startsWith('to '), verb);
@@ -56,12 +56,48 @@ test('irregulars, elision, agreement and defective verbs', () => {
   assert.equal(verbs.falloir.SP.join(), 'qu’il ait fallu');
   assert.equal(verbs.pleuvoir.P.join(), 'il pleut');
   assert.equal(verbs.falloir.Y, undefined);
+  assert.equal(verbs.agir.P[0], 'j’agis');
+  assert.equal(verbs.habiller.P[0], 'j’habille');
+  assert.equal(verbs.intervenir.PC[0], 'je suis intervenu(e)');
+  assert.equal(verbs.parvenir.PC[5], 'ils/elles sont parvenu(e)s');
+  assert.equal(verbs.repartir.PC[0], 'je suis reparti(e)');
+});
+
+test('French vocabulary levels preserve source estimates and combine with search', () => {
+  const { context: { cefrData, verbs }, elements, search } = loadApp();
+  assert.equal(cefrData.verbs['être'].level, 'A1');
+  assert.equal(cefrData.verbs.abaisser.level, 'B2');
+  assert.equal(cefrData.verbs['télécharger'].level, null);
+  assert.deepEqual(Object.keys(cefrData.verbs).sort(), Object.keys(verbs).sort());
+  const level = elements['level-filter'];
+  level.value = 'B2';
+  level.listeners.change();
+  assert.match(elements.roots.innerHTML, /abaisser · B2/);
+  assert.doesNotMatch(elements.roots.innerHTML, /être/);
+  search('etre');
+  assert.equal(elements.roots.disabled, true);
+  level.value = 'A1';
+  level.listeners.change();
+  assert.equal(elements.roots.value, 'être');
+  assert.match(elements.translation.innerHTML, /level-badge[^>]*>A1/);
+  search('');
+  level.value = 'unrated';
+  level.listeners.change();
+  assert.match(elements.roots.innerHTML, /télécharger · Not rated/);
+  assert.doesNotMatch(elements.roots.innerHTML, / · C2/);
+  level.value = 'C2';
+  level.listeners.change();
+  assert.equal(elements.roots.disabled, true);
+  level.value = '';
+  level.listeners.change();
+  assert.equal(elements.roots.disabled, false);
+  assert.match(elements['results-meta'].textContent, /524 verbs/);
 });
 
 test('first result renders and search supports accents and English', () => {
   const { elements, search } = loadApp();
-  assert.match(elements.translation.innerHTML, /accepter/);
-  assert.match(elements['results-meta'].textContent, /185 verbs/);
+  assert.match(elements.translation.innerHTML, /abaisser/);
+  assert.match(elements['results-meta'].textContent, /524 verbs/);
   search('etre');
   assert.equal(elements.roots.value, 'être');
   assert.match(elements.conjugations.innerHTML, /je suis/);
@@ -86,5 +122,5 @@ test('selection, no matches, escaping and clearing the filter', () => {
   assert.equal(elements['results-meta'].textContent, '0 matches');
   search('');
   assert.equal(elements.roots.disabled, false);
-  assert.equal(elements.roots.value, 'accepter');
+  assert.equal(elements.roots.value, 'abaisser');
 });

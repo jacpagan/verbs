@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', function () {
   const searchInput = document.getElementById('verb-search');
   const rootsSelect = document.getElementById('roots');
+  const levelSelect = document.getElementById('level-filter');
   const translationEl = document.getElementById('translation');
   const resultsMetaEl = document.getElementById('results-meta');
   const conjugationsEl = document.getElementById('conjugations');
@@ -13,6 +14,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const groupDefinitions = languageConfig.groups;
   const tenseLabels = languageConfig.labels;
+
+  function verbLevel(verb) {
+    return cefrData.verbs[verb]?.level || '';
+  }
+
+  const levelNames = { A1: 'Beginner', A2: 'Elementary', B1: 'Intermediate',
+    B2: 'Upper intermediate', C1: 'Advanced', C2: 'Proficient' };
+  levelSelect.innerHTML = '<option value="">All levels</option>'
+    + cefrData.source.availableLevels.map(level => `<option value="${level}">${level} · ${levelNames[level]}</option>`).join('')
+    + '<option value="unrated">Not rated</option>';
 
   function escapeHtml(value) {
     return String(value)
@@ -46,7 +57,7 @@ document.addEventListener('DOMContentLoaded', function () {
     `;
     conjugationsEl.innerHTML = `
       <div class="empty-state">
-        <strong>No matches.</strong> Clear the filter or try a different root.
+        <strong>No matches.</strong> Change the level, clear the search, or try another verb.
       </div>
     `;
   }
@@ -74,8 +85,9 @@ document.addEventListener('DOMContentLoaded', function () {
     translationEl.innerHTML = `
       <div class="verb-summary-inner">
         <div>
-          <p class="verb-label">Selected verb</p>
+          <p class="verb-label">Selected verb <span class="level-badge" title="${escapeHtml(cefrData.source.method + ' · ' + cefrData.source.name)}">${escapeHtml(verbLevel(verbName) || 'Not rated')}</span></p>
           <h2 class="verb-name">${escapeHtml(verbName)}</h2>
+          <p class="level-method">${escapeHtml(cefrData.source.method)}</p>
         </div>
         <p class="verb-meaning">${escapeHtml(meaning)}</p>
       </div>
@@ -142,7 +154,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     visibleVerbs = verbNames.filter(function (verb) {
       const meaning = definitions[verb] || '';
-      return (
+      const chosenLevel = levelSelect.value;
+      const matchesLevel = !chosenLevel || (chosenLevel === 'unrated' ? !verbLevel(verb) : verbLevel(verb) === chosenLevel);
+      return matchesLevel && (
         normalize(verb).includes(query) ||
         normalize(meaning).includes(query)
       );
@@ -155,14 +169,14 @@ document.addEventListener('DOMContentLoaded', function () {
       rootsSelect.disabled = true;
       rootsSelect.innerHTML = '<option value="">No verbs match this filter</option>';
       currentVerb = '';
-      renderEmptyState(`No verb roots or meanings match "${rawQuery}".`);
+      renderEmptyState(rawQuery ? `No verbs match "${rawQuery}" with these filters.` : 'No verbs match this vocabulary level.');
       updateResultsMeta('0 matches');
       return;
     }
 
     rootsSelect.disabled = false;
     rootsSelect.innerHTML = visibleVerbs.map(function (verb) {
-      return `<option value="${escapeHtml(verb)}"${verb === nextVerb ? ' selected' : ''}>${escapeHtml(verb)}</option>`;
+      return `<option value="${escapeHtml(verb)}"${verb === nextVerb ? ' selected' : ''}>${escapeHtml(verb)} · ${escapeHtml(verbLevel(verb) || 'Not rated')}</option>`;
     }).join('');
 
     rootsSelect.value = nextVerb;
@@ -170,6 +184,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   searchInput.addEventListener('input', filterVerbs);
+  levelSelect.addEventListener('change', filterVerbs);
 
   rootsSelect.addEventListener('change', function () {
     if (!this.value) {

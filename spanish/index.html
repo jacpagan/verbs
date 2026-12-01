@@ -52,7 +52,15 @@
             <label for="roots">Select a verb</label>
             <select id="roots" aria-label="Select a verb"></select>
           </div>
+          <div class="field">
+            <label for="level-filter">Vocabulary level</label>
+            <select id="level-filter"><option value="">All levels</option></select>
+          </div>
         </div>
+        <details class="level-help">
+          <summary>About CEFR levels</summary>
+          <p>Spanish labels show the first CEFR level where a verb occurs in textbooks or graded readers in <a href="https://cental.uclouvain.be/cefrlex/elelex/download/">ELELex</a>, rather than an expert difficulty rating. A1–A2 are basic, B1–B2 intermediate, and C1 advanced. The source has no C2 data. Unmatched verbs are “Not rated.” <a href="https://github.com/jacpagan/verbs/blob/main/data/cefr/README.md">Data notes and license</a> These labels do not rate every tense or meaning.</p>
+        </details>
       </section>
 
       <section class="results" aria-live="polite">
@@ -68,6 +76,7 @@
 
     <script defer src="../js/verbs.js"></script>
     <script defer src="../js/definitions.js"></script>
+    <script defer src="../js/spanish-levels.js"></script>
     <script defer src="../js/spanish-config.js"></script>
     <script defer src="../js/script.js"></script>
   </body>

@@ -9,12 +9,19 @@ searching (`etre` finds `être`). The first matching verb loads automatically.
 Expand tense groups to see indicative, compound, conditional, subjunctive,
 imperative, infinitive, and participle forms, with French person labels.
 
-The curated glossary covers common French verbs, including irregulars and
+The curated glossary covers 524 French verbs, including irregulars and
 spelling changes. Literary tenses are labeled. Defective verbs omit unavailable
 forms; weather `pleuvoir` and impersonal `falloir` show only `il` forms. Reflexive
 verbs are outside this edition's glossary.
 The source supplies one standard variant per form; alternative accepted
 spellings and conjugations are not exhaustively listed.
+
+Vocabulary badges and a CEFR level filter use published **FLELex / Beacco**
+estimates. 522 verbs have a matching level; two remain **Not rated**. These
+labels describe vocabulary, not every meaning or conjugated tense. The source
+covers A1–C2; this everyday-verb selection currently has matches through C1.
+See [the data notes](../data/cefr/README.md) for the methodology and separate
+CC BY-NC-SA 4.0 license.
 
 With être, `(e)` marks feminine agreement and `s` marks plural agreement;
 `vous` forms show plural agreement (singular polite vous takes singular

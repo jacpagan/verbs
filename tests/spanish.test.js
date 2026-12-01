@@ -5,14 +5,14 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 function app() {
-  const nodes = Object.fromEntries(['verb-search', 'roots', 'translation', 'results-meta', 'conjugations'].map(id => [id, {
+  const nodes = Object.fromEntries(['verb-search', 'roots', 'level-filter', 'translation', 'results-meta', 'conjugations'].map(id => [id, {
     value: '', innerHTML: '', textContent: '', listeners: {},
     addEventListener(name, fn) { this.listeners[name] = fn; }
   }]));
   const context = vm.createContext({ document: {
     getElementById: id => nodes[id], addEventListener: (_, callback) => callback()
   }});
-  for (const file of ['verbs.js', 'definitions.js', 'spanish-config.js', 'script.js']) {
+  for (const file of ['verbs.js', 'definitions.js', 'spanish-levels.js', 'spanish-config.js', 'script.js']) {
     vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', file), 'utf8'), context);
   }
   return { context, nodes, search(query) {
@@ -61,4 +61,28 @@ test('all HTML asset and navigation references resolve locally', () => {
       assert.ok(fs.existsSync(path.resolve(root, path.dirname(page), match[1])), `${page}: ${match[1]}`);
     }
   }
+});
+
+test('Spanish labels use observed levels, retain unlisted verbs, and do not invent C2', () => {
+  const { context: { cefrData, verbs }, nodes, search } = app();
+  assert.equal(cefrData.source.method, 'First observed CEFR level');
+  assert.equal(cefrData.verbs.hablar.level, 'A1');
+  assert.equal(cefrData.verbs.absolver.level, 'B2');
+  assert.equal(cefrData.verbs.zurcir.level, null);
+  assert.deepEqual(Object.keys(cefrData.verbs).sort(), Object.keys(verbs).sort());
+  assert.doesNotMatch(nodes['level-filter'].innerHTML, /value="C2"/);
+  nodes['level-filter'].value = 'B2';
+  nodes['level-filter'].listeners.change();
+  search('absolver');
+  assert.equal(nodes.roots.value, 'absolver');
+  assert.match(nodes.translation.innerHTML, /level-badge[^>]*>B2/);
+  search('hablar');
+  assert.equal(nodes.roots.disabled, true);
+  nodes['level-filter'].value = 'A1';
+  nodes['level-filter'].listeners.change();
+  assert.equal(nodes.roots.value, 'hablar');
+  nodes['level-filter'].value = 'unrated';
+  search('zurcir');
+  assert.equal(nodes.roots.value, 'zurcir');
+  assert.match(nodes.translation.innerHTML, /Not rated/);
 });

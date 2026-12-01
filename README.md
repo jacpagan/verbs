@@ -1,6 +1,6 @@
 # Conjugatronix — Spanish and French
 
-A free static verb lookup for Spanish (477 verbs) and French (185 verbs).
+A free static verb lookup for Spanish (477 verbs) and French (524 verbs).
 Production domain: `https://verbs.jpagan.com`.
 
 ## Usage
@@ -12,6 +12,11 @@ Production domain: `https://verbs.jpagan.com`.
 Both editions share `css/style.css` and `js/script.js`; language-specific
 configuration and data keep their grammar separate. Search ignores accents
 and prioritizes an exact verb match. Spanish forms show their person labels.
+Both apps label verbs and filter by vocabulary level. French uses published
+FLELex/Beacco estimates (522 of 524 verbs); Spanish reports the first observed
+ELELex learning-material level (454 of 477 verbs), not an expert difficulty rating.
+Unmatched entries remain **Not rated**. Spanish's source does not cover C2.
+See [CEFR data sources and methodology](data/cefr/README.md).
 
 French data credits, licenses, limitations and regeneration instructions are in
 [french/README.md](french/README.md) and [french/THIRD_PARTY.md](french/THIRD_PARTY.md).
@@ -21,6 +26,7 @@ French data credits, licenses, limitations and regeneration instructions are in
 ```sh
 node --test tests/*.test.js french/tests/*.test.js
 python3 french/tools/build_data.py
+python3 tools/build_cefr.py
 ```
 
 ## Hosting
@@ -68,5 +74,6 @@ not update the shared host.
 ## License
 
 Application code: MIT. French verb data: LGPLLR, with the full license and
-transformation source bundled under `french/`.
+transformation source bundled under `french/`. CEFRLex source extracts and
+derived vocabulary-level data: CC BY-NC-SA 4.0, documented under `data/cefr/`.
 

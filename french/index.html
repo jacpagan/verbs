@@ -52,7 +52,15 @@
             <label for="roots">Select a verb</label>
             <select id="roots" aria-label="Select a verb"></select>
           </div>
+          <div class="field">
+            <label for="level-filter">Vocabulary level</label>
+            <select id="level-filter"><option value="">All levels</option></select>
+          </div>
         </div>
+        <details class="level-help">
+          <summary>About CEFR levels</summary>
+          <p>French labels are estimated vocabulary levels from <a href="https://cental.uclouvain.be/cefrlex/flelex/download/">FLELex / Beacco</a>. A1–A2 are basic, B1–B2 intermediate, and C1–C2 advanced. They describe vocabulary, not every tense or meaning. Unmatched verbs are “Not rated.” <a href="https://github.com/jacpagan/verbs/blob/main/data/cefr/README.md">Data notes and license</a></p>
+        </details>
       </section>
 
       <section class="results" aria-live="polite">
@@ -69,6 +77,7 @@
 
     <script defer src="js/verbs.js"></script>
     <script defer src="js/definitions.js"></script>
+    <script defer src="js/levels.js"></script>
     <script defer src="js/config.js"></script>
     <script defer src="../js/script.js"></script>
   </body>
