@@ -2,7 +2,8 @@
 
 A French equivalent of the Spanish verb lookup. Open `index.html` directly
 in a browser with the full project folder present; shared CSS and interaction
-code live in the parent folder. No installation, build, API key, or network is required.
+code live in the parent folder. No installation, build, or API key is required for lookup. Pronunciation uses
+available device/browser French voices; some voices may require a network.
 
 Search by French infinitive or English meaning. Accents are optional when
 searching (`etre` finds `être`). The first matching verb loads automatically.
@@ -10,7 +11,8 @@ Expand tense groups to see indicative, compound, conditional, subjunctive,
 imperative, infinitive, and participle forms, with French person labels.
 
 The curated glossary covers 524 French verbs, including irregulars and
-spelling changes. Literary tenses are labeled. Defective verbs omit unavailable
+spelling changes. English and French tense names appear together, with speakers for both forms
+and French tense names. Literary tenses are labeled. Defective verbs omit unavailable
 forms; weather `pleuvoir` and impersonal `falloir` show only `il` forms. Reflexive
 verbs are outside this edition's glossary.
 The source supplies one standard variant per form; alternative accepted

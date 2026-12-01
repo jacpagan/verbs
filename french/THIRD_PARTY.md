@@ -18,3 +18,7 @@ adds person labels, combines auxiliary forms and past participles, and marks
 subject agreement for verbs using être. `data/meanings.json` contains the
 English glossary written for this edition. No third-party JavaScript library
 is required in the browser.
+
+The generator overrides the ordinary “solve” sense of résoudre to use résolu
+and its agreements, rather than the rare résous participle from the raw table.
+The raw resource remains unchanged. See [audit notes](../data/audit/README.md).

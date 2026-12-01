@@ -14,6 +14,24 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const groupDefinitions = languageConfig.groups;
   const tenseLabels = languageConfig.labels;
+  const speakerIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 3a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>';
+
+  function bilingual(label) {
+    const [english, ...native] = label.split(' · ');
+    return `<span class="tense-english">${escapeHtml(english)}</span>${native.length ? `<span class="tense-native" lang="${languageConfig.locale}">${escapeHtml(native.join(' · '))}</span>` : ''}`;
+  }
+
+  function speakButton(index, text) {
+    return `<button type="button" class="speak-form" data-voice-index="${index}" aria-label="Listen to ${escapeHtml(text)}" title="Listen">${speakerIcon}</button>`;
+  }
+
+  function navigateVerb(step) {
+    if (!visibleVerbs.length) return;
+    const index = visibleVerbs.indexOf(currentVerb);
+    const next = visibleVerbs[(index + step + visibleVerbs.length) % visibleVerbs.length];
+    rootsSelect.value = next;
+    renderVerb(next);
+  }
 
   function verbLevel(verb) {
     return cefrData.verbs[verb]?.level || '';
@@ -46,6 +64,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function renderEmptyState(message) {
+    globalThis.VerbAudio?.clear?.();
     translationEl.innerHTML = `
       <div class="verb-summary-inner">
         <div>
@@ -86,13 +105,16 @@ document.addEventListener('DOMContentLoaded', function () {
       <div class="verb-summary-inner">
         <div>
           <p class="verb-label">Selected verb <span class="level-badge" title="${escapeHtml(cefrData.source.method + ' · ' + cefrData.source.name)}">${escapeHtml(verbLevel(verbName) || 'Not rated')}</span></p>
-          <h2 class="verb-name">${escapeHtml(verbName)}</h2>
+          <div class="verb-heading" data-voice-row="0"><h2 class="verb-name">${escapeHtml(verbName)}</h2>${speakButton(0, verbName)}</div>
           <p class="level-method">${escapeHtml(cefrData.source.method)}</p>
         </div>
         <p class="verb-meaning">${escapeHtml(meaning)}</p>
+        ${languageConfig.notes?.[verbName] ? `<p class="verb-note">${escapeHtml(languageConfig.notes[verbName])}</p>` : ''}
       </div>
     `;
 
+    const voiceItems = [{ id: 'infinitive', display: verbName, spoken: verbName,
+      context: languageConfig.locale === 'fr' ? 'Infinitive · Infinitif' : 'Infinitive · Infinitivo' }];
     const groupMarkup = groupDefinitions
       .map(function (group, index) {
         const rows = group.keys
@@ -100,15 +122,27 @@ document.addEventListener('DOMContentLoaded', function () {
             return Object.prototype.hasOwnProperty.call(rootVerb, key);
           })
           .map(function (key) {
+            const label = tenseLabels[key] || key;
+            const nativeLabel = label.split(' · ').slice(1).join(' · ') || label;
+            const tenseIndex = voiceItems.length;
+            voiceItems.push({ id: key + ':label', display: nativeLabel,
+              spoken: globalThis.VerbAudio?.cleanSpeech(nativeLabel) || nativeLabel,
+              context: 'Tense · ' + label.split(' · ')[0] });
             return `
               <tr>
-                <th scope="row">${escapeHtml(tenseLabels[key] || key)}</th>
+                <th scope="row" data-voice-row="${tenseIndex}"><div class="tense-label">${bilingual(label)}${speakButton(tenseIndex, nativeLabel)}</div></th>
                 <td>${rootVerb[key].map((form, person) => {
+                  if (!form) return '';
                   const subjects = key === 'imperative' || key === 'negativeImperative'
                     ? ['tú', 'usted', 'nosotros/as', 'vosotros/as', 'ustedes']
                     : ['yo', 'tú', 'él/ella/usted', 'nosotros/as', 'vosotros/as', 'ellos/ellas/ustedes'];
-                  const label = languageConfig.locale === 'es' ? subjects[person] + ' · ' : '';
-                  return `<span class="verb-form" lang="${languageConfig.locale}">${escapeHtml(label + form)}</span>`;
+                  const impersonal = languageConfig.impersonal?.includes(verbName);
+                  const label = languageConfig.locale === 'es' ? (impersonal ? 'Impersonal' : subjects[person]) + ' · ' : '';
+                  const index = voiceItems.length;
+                  const spoken = globalThis.VerbAudio?.formSpeech(form, languageConfig.locale, key, person, impersonal) || form;
+                  voiceItems.push({ id: key + ':' + person, display: spoken, spoken,
+                    context: tenseLabels[key] || key });
+                  return `<span class="verb-form" data-voice-row="${index}" lang="${languageConfig.locale}"><span class="form-text">${escapeHtml(label + form)}</span>${speakButton(index, spoken)}</span>`;
                 }).join('')}</td>
               </tr>
             `;
@@ -122,7 +156,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return `
           <details class="tense-group"${index === 0 ? ' open' : ''}>
             <summary>
-              <span class="tense-title">${escapeHtml(group.title)}</span>
+              <span class="tense-title">${bilingual(group.title)}</span>
               <span class="tense-pill">${group.keys.filter(key => Object.prototype.hasOwnProperty.call(rootVerb, key)).length}</span>
             </summary>
             <div class="tense-body">
@@ -141,6 +175,7 @@ document.addEventListener('DOMContentLoaded', function () {
       .join('');
 
     conjugationsEl.innerHTML = groupMarkup;
+    globalThis.VerbAudio?.setItems?.(voiceItems, { locale: languageConfig.locale, verb: verbName, navigateVerb });
     updateResultsMeta(
       visibleVerbs.length === verbNames.length
         ? `${visibleVerbs.length} verbs`

@@ -8,13 +8,27 @@ Production domain: `https://verbs.jpagan.com`.
 1. Open `index.html` in your browser and choose Spanish or French.
 2. Filter verbs by root or meaning.
 3. Select a verb to view its conjugations instantly.
+4. Tap a speaker to hear an infinitive, conjugated form, or native tense name.
+   Use A to listen, B to stop, X to repeat, and Y to slow down (buttons, keyboard,
+   or an explicitly enabled standard Xbox-style controller). D-pad up/down
+   selects forms; left/right or LB/RB changes verbs. Selection never autoplays.
+
+Tense and mood labels show English alongside Spanish or French. Speech uses
+available device/browser voices; pronunciation quality and availability vary.
+No paid speech API is used. A row with alternatives speaks one model example,
+not every variant. Keyboard shortcuts leave typing fields alone.
+
+The December 2026 conjugation audit checks 115,979 displayed cells across both
+languages, with a second lexical comparison and dictionary review of exceptions.
+It repaired wrong-root tables, empty tables, reflexive senses, participles and
+defective/impersonal scope. See [audit scope, sources and results](data/audit/README.md).
 
 Both editions share `css/style.css` and `js/script.js`; language-specific
 configuration and data keep their grammar separate. Search ignores accents
 and prioritizes an exact verb match. Spanish forms show their person labels.
 Both apps label verbs and filter by vocabulary level. French uses published
 FLELex/Beacco estimates (522 of 524 verbs); Spanish reports the first observed
-ELELex learning-material level (454 of 477 verbs), not an expert difficulty rating.
+ELELex learning-material level (451 of 477 verbs), not an expert difficulty rating.
 Unmatched entries remain **Not rated**. Spanish's source does not cover C2.
 See [CEFR data sources and methodology](data/cefr/README.md).
 

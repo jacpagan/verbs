@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-01",
+  "spanish": {
+    "verbs": 477,
+    "checked_cells": 67406,
+    "errors": []
+  },
+  "french": {
+    "verbs": 524,
+    "checked_cells": 48573,
+    "errors": []
+  },
+  "secondary_pattern": {
+    "es": {
+      "checked_cells": 14283,
+      "resolved_variants_or_reference_errors": 9,
+      "unresolved": []
+    },
+    "fr": {
+      "checked_cells": 21714,
+      "resolved_variants_or_reference_errors": 93,
+      "unresolved": []
+    }
+  },
+  "scope": "Displayed forms and documented senses; accepted variants are not exhaustive. French has 522 direct Verbiste lemma lookups and two explicit family models."
+}

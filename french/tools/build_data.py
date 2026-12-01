@@ -32,7 +32,11 @@ def phrase(form, person, subjunctive=False, impersonal=False):
 
 
 def build_verb(verb):
-    source = SOURCE[verb]
+    source = SOURCE[verb].copy()
+    # Lefff's rare "résous" participle belongs to the literary change-of-state
+    # sense. The glossary's "to solve" meaning takes résolu (Larousse).
+    if verb == 'résoudre':
+        source['K'] = ['résolu', 'résolus', 'résolue', 'résolues']
     result = {}
     # Only the everyday impersonal weather sense of pleuvoir is included.
     allowed = {2} if verb in ("pleuvoir", "falloir") else set(range(6))

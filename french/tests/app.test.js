@@ -61,6 +61,9 @@ test('irregulars, elision, agreement and defective verbs', () => {
   assert.equal(verbs.intervenir.PC[0], 'je suis intervenu(e)');
   assert.equal(verbs.parvenir.PC[5], 'ils/elles sont parvenu(e)s');
   assert.equal(verbs.repartir.PC[0], 'je suis reparti(e)');
+  assert.equal(verbs['résoudre'].K[0], 'résolu');
+  assert.equal(verbs['résoudre'].PC[0], 'j’ai résolu');
+  assert.equal(verbs['résoudre'].SP[0], 'que j’aie résolu');
 });
 
 test('French vocabulary levels preserve source estimates and combine with search', () => {

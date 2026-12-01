@@ -1,0 +1,1931 @@
+{
+  "renames": {
+    "abstener": "abstenerse",
+    "atener": "atenerse",
+    "apoderar": "apoderarse",
+    "atrever": "atreverse",
+    "quejar": "quejarse"
+  },
+  "tables": {
+    "bañar": {
+      "presentIndicative": [
+        "baño",
+        "bañas",
+        "baña",
+        "bañamos",
+        "bañáis",
+        "bañan"
+      ],
+      "preteritIndicative": [
+        "bañé",
+        "bañaste",
+        "bañó",
+        "bañamos",
+        "bañasteis",
+        "bañaron"
+      ],
+      "imperfectIndicative": [
+        "bañaba",
+        "bañabas",
+        "bañaba",
+        "bañábamos",
+        "bañabais",
+        "bañaban"
+      ],
+      "futureIndicative": [
+        "bañaré",
+        "bañarás",
+        "bañará",
+        "bañaremos",
+        "bañaréis",
+        "bañarán"
+      ],
+      "conditionalIndicative": [
+        "bañaría",
+        "bañarías",
+        "bañaría",
+        "bañaríamos",
+        "bañaríais",
+        "bañarían"
+      ],
+      "presentPerfect": [
+        "he bañado",
+        "has bañado",
+        "ha bañado",
+        "hemos bañado",
+        "habéis bañado",
+        "han bañado"
+      ],
+      "pastPerfect": [
+        "había bañado",
+        "habías bañado",
+        "había bañado",
+        "habíamos bañado",
+        "habíais bañado",
+        "habían bañado"
+      ],
+      "preteritPerfect": [
+        "hube bañado",
+        "hubiste bañado",
+        "hubo bañado",
+        "hubimos bañado",
+        "hubisteis bañado",
+        "hubieron bañado"
+      ],
+      "futurePerfect": [
+        "habré bañado",
+        "habrás bañado",
+        "habrá bañado",
+        "habremos bañado",
+        "habréis bañado",
+        "habrán bañado"
+      ],
+      "conditionalPerfect": [
+        "habría bañado",
+        "habrías bañado",
+        "habría bañado",
+        "habríamos bañado",
+        "habríais bañado",
+        "habrían bañado"
+      ],
+      "presentSubjunctive": [
+        "bañe",
+        "bañes",
+        "bañe",
+        "bañemos",
+        "bañéis",
+        "bañen"
+      ],
+      "imperfectSubjunctive": [
+        "bañara",
+        "bañaras",
+        "bañara",
+        "bañáramos",
+        "bañarais",
+        "bañaran"
+      ],
+      "imperfectSubjunctive2": [
+        "bañase",
+        "bañases",
+        "bañase",
+        "bañásemos",
+        "bañaseis",
+        "bañasen"
+      ],
+      "futureSubjunctive": [
+        "bañare",
+        "bañares",
+        "bañare",
+        "bañáremos",
+        "bañareis",
+        "bañaren"
+      ],
+      "presentPerfectSubjunctive": [
+        "haya bañado",
+        "hayas bañado",
+        "haya bañado",
+        "hayamos bañado",
+        "hayáis bañado",
+        "hayan bañado"
+      ],
+      "pastPerfectSubjunctive": [
+        "hubiera bañado",
+        "hubieras bañado",
+        "hubiera bañado",
+        "hubiéramos bañado",
+        "hubierais bañado",
+        "hubieran bañado"
+      ],
+      "futurePerfectSubjunctive": [
+        "hubiere bañado",
+        "hubieres bañado",
+        "hubiere bañado",
+        "hubiéremos bañado",
+        "hubiereis bañado",
+        "hubieren bañado"
+      ],
+      "imperative": [
+        "baña",
+        "bañe",
+        "bañemos",
+        "bañad",
+        "bañen"
+      ],
+      "negativeImperative": [
+        "no bañes",
+        "no bañe",
+        "no bañemos",
+        "no bañéis",
+        "no bañen"
+      ],
+      "presentContinuous": [
+        "estoy bañando",
+        "estás bañando",
+        "está bañando",
+        "estamos bañando",
+        "estáis bañando",
+        "están bañando"
+      ],
+      "preteritContinuous": [
+        "estuve bañando",
+        "estuviste bañando",
+        "estuvo bañando",
+        "estuvimos bañando",
+        "estuvisteis bañando",
+        "estuvieron bañando"
+      ],
+      "imperfectContinuous": [
+        "estaba bañando",
+        "estabas bañando",
+        "estaba bañando",
+        "estábamos bañando",
+        "estabais bañando",
+        "estaban bañando"
+      ],
+      "futureContinuous": [
+        "estaré bañando",
+        "estarás bañando",
+        "estará bañando",
+        "estaremos bañando",
+        "estaréis bañando",
+        "estarán bañando"
+      ],
+      "conditionalContinuous": [
+        "estaría bañando",
+        "estarías bañando",
+        "estaría bañando",
+        "estaríamos bañando",
+        "estaríais bañando",
+        "estarían bañando"
+      ]
+    },
+    "reñir": {
+      "presentIndicative": [
+        "riño",
+        "riñes",
+        "riñe",
+        "reñimos",
+        "reñís",
+        "riñen"
+      ],
+      "preteritIndicative": [
+        "reñí",
+        "reñiste",
+        "riñó",
+        "reñimos",
+        "reñisteis",
+        "riñeron"
+      ],
+      "imperfectIndicative": [
+        "reñía",
+        "reñías",
+        "reñía",
+        "reñíamos",
+        "reñíais",
+        "reñían"
+      ],
+      "futureIndicative": [
+        "reñiré",
+        "reñirás",
+        "reñirá",
+        "reñiremos",
+        "reñiréis",
+        "reñirán"
+      ],
+      "conditionalIndicative": [
+        "reñiría",
+        "reñirías",
+        "reñiría",
+        "reñiríamos",
+        "reñiríais",
+        "reñirían"
+      ],
+      "presentPerfect": [
+        "he reñido",
+        "has reñido",
+        "ha reñido",
+        "hemos reñido",
+        "habéis reñido",
+        "han reñido"
+      ],
+      "pastPerfect": [
+        "había reñido",
+        "habías reñido",
+        "había reñido",
+        "habíamos reñido",
+        "habíais reñido",
+        "habían reñido"
+      ],
+      "preteritPerfect": [
+        "hube reñido",
+        "hubiste reñido",
+        "hubo reñido",
+        "hubimos reñido",
+        "hubisteis reñido",
+        "hubieron reñido"
+      ],
+      "futurePerfect": [
+        "habré reñido",
+        "habrás reñido",
+        "habrá reñido",
+        "habremos reñido",
+        "habréis reñido",
+        "habrán reñido"
+      ],
+      "conditionalPerfect": [
+        "habría reñido",
+        "habrías reñido",
+        "habría reñido",
+        "habríamos reñido",
+        "habríais reñido",
+        "habrían reñido"
+      ],
+      "presentSubjunctive": [
+        "riña",
+        "riñas",
+        "riña",
+        "riñamos",
+        "riñáis",
+        "riñan"
+      ],
+      "imperfectSubjunctive": [
+        "riñera",
+        "riñeras",
+        "riñera",
+        "riñéramos",
+        "riñerais",
+        "riñeran"
+      ],
+      "imperfectSubjunctive2": [
+        "riñese",
+        "riñeses",
+        "riñese",
+        "riñésemos",
+        "riñeseis",
+        "riñesen"
+      ],
+      "futureSubjunctive": [
+        "riñere",
+        "riñeres",
+        "riñere",
+        "riñéremos",
+        "riñereis",
+        "riñeren"
+      ],
+      "presentPerfectSubjunctive": [
+        "haya reñido",
+        "hayas reñido",
+        "haya reñido",
+        "hayamos reñido",
+        "hayáis reñido",
+        "hayan reñido"
+      ],
+      "pastPerfectSubjunctive": [
+        "hubiera reñido",
+        "hubieras reñido",
+        "hubiera reñido",
+        "hubiéramos reñido",
+        "hubierais reñido",
+        "hubieran reñido"
+      ],
+      "futurePerfectSubjunctive": [
+        "hubiere reñido",
+        "hubieres reñido",
+        "hubiere reñido",
+        "hubiéremos reñido",
+        "hubiereis reñido",
+        "hubieren reñido"
+      ],
+      "imperative": [
+        "riñe",
+        "riña",
+        "riñamos",
+        "reñid",
+        "riñan"
+      ],
+      "negativeImperative": [
+        "no riñas",
+        "no riña",
+        "no riñamos",
+        "no riñáis",
+        "no riñan"
+      ],
+      "presentContinuous": [
+        "estoy riñendo",
+        "estás riñendo",
+        "está riñendo",
+        "estamos riñendo",
+        "estáis riñendo",
+        "están riñendo"
+      ],
+      "preteritContinuous": [
+        "estuve riñendo",
+        "estuviste riñendo",
+        "estuvo riñendo",
+        "estuvimos riñendo",
+        "estuvisteis riñendo",
+        "estuvieron riñendo"
+      ],
+      "imperfectContinuous": [
+        "estaba riñendo",
+        "estabas riñendo",
+        "estaba riñendo",
+        "estábamos riñendo",
+        "estabais riñendo",
+        "estaban riñendo"
+      ],
+      "futureContinuous": [
+        "estaré riñendo",
+        "estarás riñendo",
+        "estará riñendo",
+        "estaremos riñendo",
+        "estaréis riñendo",
+        "estarán riñendo"
+      ],
+      "conditionalContinuous": [
+        "estaría riñendo",
+        "estarías riñendo",
+        "estaría riñendo",
+        "estaríamos riñendo",
+        "estaríais riñendo",
+        "estarían riñendo"
+      ]
+    },
+    "soñar": {
+      "presentIndicative": [
+        "sueño",
+        "sueñas",
+        "sueña",
+        "soñamos",
+        "soñáis",
+        "sueñan"
+      ],
+      "preteritIndicative": [
+        "soñé",
+        "soñaste",
+        "soñó",
+        "soñamos",
+        "soñasteis",
+        "soñaron"
+      ],
+      "imperfectIndicative": [
+        "soñaba",
+        "soñabas",
+        "soñaba",
+        "soñábamos",
+        "soñabais",
+        "soñaban"
+      ],
+      "futureIndicative": [
+        "soñaré",
+        "soñarás",
+        "soñará",
+        "soñaremos",
+        "soñaréis",
+        "soñarán"
+      ],
+      "conditionalIndicative": [
+        "soñaría",
+        "soñarías",
+        "soñaría",
+        "soñaríamos",
+        "soñaríais",
+        "soñarían"
+      ],
+      "presentPerfect": [
+        "he soñado",
+        "has soñado",
+        "ha soñado",
+        "hemos soñado",
+        "habéis soñado",
+        "han soñado"
+      ],
+      "pastPerfect": [
+        "había soñado",
+        "habías soñado",
+        "había soñado",
+        "habíamos soñado",
+        "habíais soñado",
+        "habían soñado"
+      ],
+      "preteritPerfect": [
+        "hube soñado",
+        "hubiste soñado",
+        "hubo soñado",
+        "hubimos soñado",
+        "hubisteis soñado",
+        "hubieron soñado"
+      ],
+      "futurePerfect": [
+        "habré soñado",
+        "habrás soñado",
+        "habrá soñado",
+        "habremos soñado",
+        "habréis soñado",
+        "habrán soñado"
+      ],
+      "conditionalPerfect": [
+        "habría soñado",
+        "habrías soñado",
+        "habría soñado",
+        "habríamos soñado",
+        "habríais soñado",
+        "habrían soñado"
+      ],
+      "presentSubjunctive": [
+        "sueñe",
+        "sueñes",
+        "sueñe",
+        "soñemos",
+        "soñéis",
+        "sueñen"
+      ],
+      "imperfectSubjunctive": [
+        "soñara",
+        "soñaras",
+        "soñara",
+        "soñáramos",
+        "soñarais",
+        "soñaran"
+      ],
+      "imperfectSubjunctive2": [
+        "soñase",
+        "soñases",
+        "soñase",
+        "soñásemos",
+        "soñaseis",
+        "soñasen"
+      ],
+      "futureSubjunctive": [
+        "soñare",
+        "soñares",
+        "soñare",
+        "soñáremos",
+        "soñareis",
+        "soñaren"
+      ],
+      "presentPerfectSubjunctive": [
+        "haya soñado",
+        "hayas soñado",
+        "haya soñado",
+        "hayamos soñado",
+        "hayáis soñado",
+        "hayan soñado"
+      ],
+      "pastPerfectSubjunctive": [
+        "hubiera soñado",
+        "hubieras soñado",
+        "hubiera soñado",
+        "hubiéramos soñado",
+        "hubierais soñado",
+        "hubieran soñado"
+      ],
+      "futurePerfectSubjunctive": [
+        "hubiere soñado",
+        "hubieres soñado",
+        "hubiere soñado",
+        "hubiéremos soñado",
+        "hubiereis soñado",
+        "hubieren soñado"
+      ],
+      "imperative": [
+        "sueña",
+        "sueñe",
+        "soñemos",
+        "soñad",
+        "sueñen"
+      ],
+      "negativeImperative": [
+        "no sueñes",
+        "no sueñe",
+        "no soñemos",
+        "no soñéis",
+        "no sueñen"
+      ],
+      "presentContinuous": [
+        "estoy soñando",
+        "estás soñando",
+        "está soñando",
+        "estamos soñando",
+        "estáis soñando",
+        "están soñando"
+      ],
+      "preteritContinuous": [
+        "estuve soñando",
+        "estuviste soñando",
+        "estuvo soñando",
+        "estuvimos soñando",
+        "estuvisteis soñando",
+        "estuvieron soñando"
+      ],
+      "imperfectContinuous": [
+        "estaba soñando",
+        "estabas soñando",
+        "estaba soñando",
+        "estábamos soñando",
+        "estabais soñando",
+        "estaban soñando"
+      ],
+      "futureContinuous": [
+        "estaré soñando",
+        "estarás soñando",
+        "estará soñando",
+        "estaremos soñando",
+        "estaréis soñando",
+        "estarán soñando"
+      ],
+      "conditionalContinuous": [
+        "estaría soñando",
+        "estarías soñando",
+        "estaría soñando",
+        "estaríamos soñando",
+        "estaríais soñando",
+        "estarían soñando"
+      ]
+    },
+    "tañer": {
+      "presentIndicative": [
+        "taño",
+        "tañes",
+        "tañe",
+        "tañemos",
+        "tañéis",
+        "tañen"
+      ],
+      "preteritIndicative": [
+        "tañí",
+        "tañiste",
+        "tañó",
+        "tañimos",
+        "tañisteis",
+        "tañeron"
+      ],
+      "imperfectIndicative": [
+        "tañía",
+        "tañías",
+        "tañía",
+        "tañíamos",
+        "tañíais",
+        "tañían"
+      ],
+      "futureIndicative": [
+        "tañeré",
+        "tañerás",
+        "tañerá",
+        "tañeremos",
+        "tañeréis",
+        "tañerán"
+      ],
+      "conditionalIndicative": [
+        "tañería",
+        "tañerías",
+        "tañería",
+        "tañeríamos",
+        "tañeríais",
+        "tañerían"
+      ],
+      "presentPerfect": [
+        "he tañido",
+        "has tañido",
+        "ha tañido",
+        "hemos tañido",
+        "habéis tañido",
+        "han tañido"
+      ],
+      "pastPerfect": [
+        "había tañido",
+        "habías tañido",
+        "había tañido",
+        "habíamos tañido",
+        "habíais tañido",
+        "habían tañido"
+      ],
+      "preteritPerfect": [
+        "hube tañido",
+        "hubiste tañido",
+        "hubo tañido",
+        "hubimos tañido",
+        "hubisteis tañido",
+        "hubieron tañido"
+      ],
+      "futurePerfect": [
+        "habré tañido",
+        "habrás tañido",
+        "habrá tañido",
+        "habremos tañido",
+        "habréis tañido",
+        "habrán tañido"
+      ],
+      "conditionalPerfect": [
+        "habría tañido",
+        "habrías tañido",
+        "habría tañido",
+        "habríamos tañido",
+        "habríais tañido",
+        "habrían tañido"
+      ],
+      "presentSubjunctive": [
+        "taña",
+        "tañas",
+        "taña",
+        "tañamos",
+        "tañáis",
+        "tañan"
+      ],
+      "imperfectSubjunctive": [
+        "tañera",
+        "tañeras",
+        "tañera",
+        "tañéramos",
+        "tañerais",
+        "tañeran"
+      ],
+      "imperfectSubjunctive2": [
+        "tañese",
+        "tañeses",
+        "tañese",
+        "tañésemos",
+        "tañeseis",
+        "tañesen"
+      ],
+      "futureSubjunctive": [
+        "tañere",
+        "tañeres",
+        "tañere",
+        "tañéremos",
+        "tañereis",
+        "tañeren"
+      ],
+      "presentPerfectSubjunctive": [
+        "haya tañido",
+        "hayas tañido",
+        "haya tañido",
+        "hayamos tañido",
+        "hayáis tañido",
+        "hayan tañido"
+      ],
+      "pastPerfectSubjunctive": [
+        "hubiera tañido",
+        "hubieras tañido",
+        "hubiera tañido",
+        "hubiéramos tañido",
+        "hubierais tañido",
+        "hubieran tañido"
+      ],
+      "futurePerfectSubjunctive": [
+        "hubiere tañido",
+        "hubieres tañido",
+        "hubiere tañido",
+        "hubiéremos tañido",
+        "hubiereis tañido",
+        "hubieren tañido"
+      ],
+      "imperative": [
+        "tañe",
+        "taña",
+        "tañamos",
+        "tañed",
+        "tañan"
+      ],
+      "negativeImperative": [
+        "no tañas",
+        "no taña",
+        "no tañamos",
+        "no tañáis",
+        "no tañan"
+      ],
+      "presentContinuous": [
+        "estoy tañendo",
+        "estás tañendo",
+        "está tañendo",
+        "estamos tañendo",
+        "estáis tañendo",
+        "están tañendo"
+      ],
+      "preteritContinuous": [
+        "estuve tañendo",
+        "estuviste tañendo",
+        "estuvo tañendo",
+        "estuvimos tañendo",
+        "estuvisteis tañendo",
+        "estuvieron tañendo"
+      ],
+      "imperfectContinuous": [
+        "estaba tañendo",
+        "estabas tañendo",
+        "estaba tañendo",
+        "estábamos tañendo",
+        "estabais tañendo",
+        "estaban tañendo"
+      ],
+      "futureContinuous": [
+        "estaré tañendo",
+        "estarás tañendo",
+        "estará tañendo",
+        "estaremos tañendo",
+        "estaréis tañendo",
+        "estarán tañendo"
+      ],
+      "conditionalContinuous": [
+        "estaría tañendo",
+        "estarías tañendo",
+        "estaría tañendo",
+        "estaríamos tañendo",
+        "estaríais tañendo",
+        "estarían tañendo"
+      ]
+    },
+    "desperezar": {
+      "presentIndicative": [
+        "desperezo",
+        "desperezas",
+        "despereza",
+        "desperezamos",
+        "desperezáis",
+        "desperezan"
+      ],
+      "preteritIndicative": [
+        "desperecé",
+        "desperezaste",
+        "desperezó",
+        "desperezamos",
+        "desperezasteis",
+        "desperezaron"
+      ],
+      "imperfectIndicative": [
+        "desperezaba",
+        "desperezabas",
+        "desperezaba",
+        "desperezábamos",
+        "desperezabais",
+        "desperezaban"
+      ],
+      "futureIndicative": [
+        "desperezaré",
+        "desperezarás",
+        "desperezará",
+        "desperezaremos",
+        "desperezaréis",
+        "desperezarán"
+      ],
+      "conditionalIndicative": [
+        "desperezaría",
+        "desperezarías",
+        "desperezaría",
+        "desperezaríamos",
+        "desperezaríais",
+        "desperezarían"
+      ],
+      "presentPerfect": [
+        "he desperezado",
+        "has desperezado",
+        "ha desperezado",
+        "hemos desperezado",
+        "habéis desperezado",
+        "han desperezado"
+      ],
+      "pastPerfect": [
+        "había desperezado",
+        "habías desperezado",
+        "había desperezado",
+        "habíamos desperezado",
+        "habíais desperezado",
+        "habían desperezado"
+      ],
+      "preteritPerfect": [
+        "hube desperezado",
+        "hubiste desperezado",
+        "hubo desperezado",
+        "hubimos desperezado",
+        "hubisteis desperezado",
+        "hubieron desperezado"
+      ],
+      "futurePerfect": [
+        "habré desperezado",
+        "habrás desperezado",
+        "habrá desperezado",
+        "habremos desperezado",
+        "habréis desperezado",
+        "habrán desperezado"
+      ],
+      "conditionalPerfect": [
+        "habría desperezado",
+        "habrías desperezado",
+        "habría desperezado",
+        "habríamos desperezado",
+        "habríais desperezado",
+        "habrían desperezado"
+      ],
+      "presentSubjunctive": [
+        "desperece",
+        "despereces",
+        "desperece",
+        "desperecemos",
+        "desperecéis",
+        "desperecen"
+      ],
+      "imperfectSubjunctive": [
+        "desperezara",
+        "desperezaras",
+        "desperezara",
+        "desperezáramos",
+        "desperezarais",
+        "desperezaran"
+      ],
+      "imperfectSubjunctive2": [
+        "desperezase",
+        "desperezases",
+        "desperezase",
+        "desperezásemos",
+        "desperezaseis",
+        "desperezasen"
+      ],
+      "futureSubjunctive": [
+        "desperezare",
+        "desperezares",
+        "desperezare",
+        "desperezáremos",
+        "desperezareis",
+        "desperezaren"
+      ],
+      "presentPerfectSubjunctive": [
+        "haya desperezado",
+        "hayas desperezado",
+        "haya desperezado",
+        "hayamos desperezado",
+        "hayáis desperezado",
+        "hayan desperezado"
+      ],
+      "pastPerfectSubjunctive": [
+        "hubiera desperezado",
+        "hubieras desperezado",
+        "hubiera desperezado",
+        "hubiéramos desperezado",
+        "hubierais desperezado",
+        "hubieran desperezado"
+      ],
+      "futurePerfectSubjunctive": [
+        "hubiere desperezado",
+        "hubieres desperezado",
+        "hubiere desperezado",
+        "hubiéremos desperezado",
+        "hubiereis desperezado",
+        "hubieren desperezado"
+      ],
+      "imperative": [
+        "despereza",
+        "desperece",
+        "desperecemos",
+        "desperezad",
+        "desperecen"
+      ],
+      "negativeImperative": [
+        "no despereces",
+        "no desperece",
+        "no desperecemos",
+        "no desperecéis",
+        "no desperecen"
+      ],
+      "presentContinuous": [
+        "estoy desperezando",
+        "estás desperezando",
+        "está desperezando",
+        "estamos desperezando",
+        "estáis desperezando",
+        "están desperezando"
+      ],
+      "preteritContinuous": [
+        "estuve desperezando",
+        "estuviste desperezando",
+        "estuvo desperezando",
+        "estuvimos desperezando",
+        "estuvisteis desperezando",
+        "estuvieron desperezando"
+      ],
+      "imperfectContinuous": [
+        "estaba desperezando",
+        "estabas desperezando",
+        "estaba desperezando",
+        "estábamos desperezando",
+        "estabais desperezando",
+        "estaban desperezando"
+      ],
+      "futureContinuous": [
+        "estaré desperezando",
+        "estarás desperezando",
+        "estará desperezando",
+        "estaremos desperezando",
+        "estaréis desperezando",
+        "estarán desperezando"
+      ],
+      "conditionalContinuous": [
+        "estaría desperezando",
+        "estarías desperezando",
+        "estaría desperezando",
+        "estaríamos desperezando",
+        "estaríais desperezando",
+        "estarían desperezando"
+      ]
+    },
+    "abstenerse": {
+      "presentIndicative": [
+        "me abstengo",
+        "te abstienes",
+        "se abstiene",
+        "nos abstenemos",
+        "os abstenéis",
+        "se abstienen"
+      ],
+      "preteritIndicative": [
+        "me abstuve",
+        "te abstuviste",
+        "se abstuvo",
+        "nos abstuvimos",
+        "os abstuvisteis",
+        "se abstuvieron"
+      ],
+      "imperfectIndicative": [
+        "me abstenía",
+        "te abstenías",
+        "se abstenía",
+        "nos absteníamos",
+        "os absteníais",
+        "se abstenían"
+      ],
+      "futureIndicative": [
+        "me abstendré",
+        "te abstendrás",
+        "se abstendrá",
+        "nos abstendremos",
+        "os abstendréis",
+        "se abstendrán"
+      ],
+      "conditionalIndicative": [
+        "me abstendría",
+        "te abstendrías",
+        "se abstendría",
+        "nos abstendríamos",
+        "os abstendríais",
+        "se abstendrían"
+      ],
+      "presentPerfect": [
+        "me he abstenido",
+        "te has abstenido",
+        "se ha abstenido",
+        "nos hemos abstenido",
+        "os habéis abstenido",
+        "se han abstenido"
+      ],
+      "pastPerfect": [
+        "me había abstenido",
+        "te habías abstenido",
+        "se había abstenido",
+        "nos habíamos abstenido",
+        "os habíais abstenido",
+        "se habían abstenido"
+      ],
+      "preteritPerfect": [
+        "me hube abstenido",
+        "te hubiste abstenido",
+        "se hubo abstenido",
+        "nos hubimos abstenido",
+        "os hubisteis abstenido",
+        "se hubieron abstenido"
+      ],
+      "futurePerfect": [
+        "me habré abstenido",
+        "te habrás abstenido",
+        "se habrá abstenido",
+        "nos habremos abstenido",
+        "os habréis abstenido",
+        "se habrán abstenido"
+      ],
+      "conditionalPerfect": [
+        "me habría abstenido",
+        "te habrías abstenido",
+        "se habría abstenido",
+        "nos habríamos abstenido",
+        "os habríais abstenido",
+        "se habrían abstenido"
+      ],
+      "presentSubjunctive": [
+        "me abstenga",
+        "te abstengas",
+        "se abstenga",
+        "nos abstengamos",
+        "os abstengáis",
+        "se abstengan"
+      ],
+      "imperfectSubjunctive": [
+        "me abstuviera",
+        "te abstuvieras",
+        "se abstuviera",
+        "nos abstuviéramos",
+        "os abstuvierais",
+        "se abstuvieran"
+      ],
+      "imperfectSubjunctive2": [
+        "me abstuviese",
+        "te abstuvieses",
+        "se abstuviese",
+        "nos abstuviésemos",
+        "os abstuvieseis",
+        "se abstuviesen"
+      ],
+      "futureSubjunctive": [
+        "me abstuviere",
+        "te abstuvieres",
+        "se abstuviere",
+        "nos abstuviéremos",
+        "os abstuviereis",
+        "se abstuvieren"
+      ],
+      "presentPerfectSubjunctive": [
+        "me haya abstenido",
+        "te hayas abstenido",
+        "se haya abstenido",
+        "nos hayamos abstenido",
+        "os hayáis abstenido",
+        "se hayan abstenido"
+      ],
+      "pastPerfectSubjunctive": [
+        "me hubiera abstenido",
+        "te hubieras abstenido",
+        "se hubiera abstenido",
+        "nos hubiéramos abstenido",
+        "os hubierais abstenido",
+        "se hubieran abstenido"
+      ],
+      "futurePerfectSubjunctive": [
+        "me hubiere abstenido",
+        "te hubieres abstenido",
+        "se hubiere abstenido",
+        "nos hubiéremos abstenido",
+        "os hubiereis abstenido",
+        "se hubieren abstenido"
+      ],
+      "imperative": [
+        "abstente",
+        "absténgase",
+        "abstengámonos",
+        "absteneos",
+        "absténganse"
+      ],
+      "negativeImperative": [
+        "no te abstengas",
+        "no se abstenga",
+        "no nos abstengamos",
+        "no os abstengáis",
+        "no se abstengan"
+      ],
+      "presentContinuous": [
+        "me estoy absteniendo",
+        "te estás absteniendo",
+        "se está absteniendo",
+        "nos estamos absteniendo",
+        "os estáis absteniendo",
+        "se están absteniendo"
+      ],
+      "preteritContinuous": [
+        "me estuve absteniendo",
+        "te estuviste absteniendo",
+        "se estuvo absteniendo",
+        "nos estuvimos absteniendo",
+        "os estuvisteis absteniendo",
+        "se estuvieron absteniendo"
+      ],
+      "imperfectContinuous": [
+        "me estaba absteniendo",
+        "te estabas absteniendo",
+        "se estaba absteniendo",
+        "nos estábamos absteniendo",
+        "os estabais absteniendo",
+        "se estaban absteniendo"
+      ],
+      "futureContinuous": [
+        "me estaré absteniendo",
+        "te estarás absteniendo",
+        "se estará absteniendo",
+        "nos estaremos absteniendo",
+        "os estaréis absteniendo",
+        "se estarán absteniendo"
+      ],
+      "conditionalContinuous": [
+        "me estaría absteniendo",
+        "te estarías absteniendo",
+        "se estaría absteniendo",
+        "nos estaríamos absteniendo",
+        "os estaríais absteniendo",
+        "se estarían absteniendo"
+      ]
+    },
+    "atenerse": {
+      "presentIndicative": [
+        "me atengo",
+        "te atienes",
+        "se atiene",
+        "nos atenemos",
+        "os atenéis",
+        "se atienen"
+      ],
+      "preteritIndicative": [
+        "me atuve",
+        "te atuviste",
+        "se atuvo",
+        "nos atuvimos",
+        "os atuvisteis",
+        "se atuvieron"
+      ],
+      "imperfectIndicative": [
+        "me atenía",
+        "te atenías",
+        "se atenía",
+        "nos ateníamos",
+        "os ateníais",
+        "se atenían"
+      ],
+      "futureIndicative": [
+        "me atendré",
+        "te atendrás",
+        "se atendrá",
+        "nos atendremos",
+        "os atendréis",
+        "se atendrán"
+      ],
+      "conditionalIndicative": [
+        "me atendría",
+        "te atendrías",
+        "se atendría",
+        "nos atendríamos",
+        "os atendríais",
+        "se atendrían"
+      ],
+      "presentPerfect": [
+        "me he atenido",
+        "te has atenido",
+        "se ha atenido",
+        "nos hemos atenido",
+        "os habéis atenido",
+        "se han atenido"
+      ],
+      "pastPerfect": [
+        "me había atenido",
+        "te habías atenido",
+        "se había atenido",
+        "nos habíamos atenido",
+        "os habíais atenido",
+        "se habían atenido"
+      ],
+      "preteritPerfect": [
+        "me hube atenido",
+        "te hubiste atenido",
+        "se hubo atenido",
+        "nos hubimos atenido",
+        "os hubisteis atenido",
+        "se hubieron atenido"
+      ],
+      "futurePerfect": [
+        "me habré atenido",
+        "te habrás atenido",
+        "se habrá atenido",
+        "nos habremos atenido",
+        "os habréis atenido",
+        "se habrán atenido"
+      ],
+      "conditionalPerfect": [
+        "me habría atenido",
+        "te habrías atenido",
+        "se habría atenido",
+        "nos habríamos atenido",
+        "os habríais atenido",
+        "se habrían atenido"
+      ],
+      "presentSubjunctive": [
+        "me atenga",
+        "te atengas",
+        "se atenga",
+        "nos atengamos",
+        "os atengáis",
+        "se atengan"
+      ],
+      "imperfectSubjunctive": [
+        "me atuviera",
+        "te atuvieras",
+        "se atuviera",
+        "nos atuviéramos",
+        "os atuvierais",
+        "se atuvieran"
+      ],
+      "imperfectSubjunctive2": [
+        "me atuviese",
+        "te atuvieses",
+        "se atuviese",
+        "nos atuviésemos",
+        "os atuvieseis",
+        "se atuviesen"
+      ],
+      "futureSubjunctive": [
+        "me atuviere",
+        "te atuvieres",
+        "se atuviere",
+        "nos atuviéremos",
+        "os atuviereis",
+        "se atuvieren"
+      ],
+      "presentPerfectSubjunctive": [
+        "me haya atenido",
+        "te hayas atenido",
+        "se haya atenido",
+        "nos hayamos atenido",
+        "os hayáis atenido",
+        "se hayan atenido"
+      ],
+      "pastPerfectSubjunctive": [
+        "me hubiera atenido",
+        "te hubieras atenido",
+        "se hubiera atenido",
+        "nos hubiéramos atenido",
+        "os hubierais atenido",
+        "se hubieran atenido"
+      ],
+      "futurePerfectSubjunctive": [
+        "me hubiere atenido",
+        "te hubieres atenido",
+        "se hubiere atenido",
+        "nos hubiéremos atenido",
+        "os hubiereis atenido",
+        "se hubieren atenido"
+      ],
+      "imperative": [
+        "atente",
+        "aténgase",
+        "atengámonos",
+        "ateneos",
+        "aténganse"
+      ],
+      "negativeImperative": [
+        "no te atengas",
+        "no se atenga",
+        "no nos atengamos",
+        "no os atengáis",
+        "no se atengan"
+      ],
+      "presentContinuous": [
+        "me estoy ateniendo",
+        "te estás ateniendo",
+        "se está ateniendo",
+        "nos estamos ateniendo",
+        "os estáis ateniendo",
+        "se están ateniendo"
+      ],
+      "preteritContinuous": [
+        "me estuve ateniendo",
+        "te estuviste ateniendo",
+        "se estuvo ateniendo",
+        "nos estuvimos ateniendo",
+        "os estuvisteis ateniendo",
+        "se estuvieron ateniendo"
+      ],
+      "imperfectContinuous": [
+        "me estaba ateniendo",
+        "te estabas ateniendo",
+        "se estaba ateniendo",
+        "nos estábamos ateniendo",
+        "os estabais ateniendo",
+        "se estaban ateniendo"
+      ],
+      "futureContinuous": [
+        "me estaré ateniendo",
+        "te estarás ateniendo",
+        "se estará ateniendo",
+        "nos estaremos ateniendo",
+        "os estaréis ateniendo",
+        "se estarán ateniendo"
+      ],
+      "conditionalContinuous": [
+        "me estaría ateniendo",
+        "te estarías ateniendo",
+        "se estaría ateniendo",
+        "nos estaríamos ateniendo",
+        "os estaríais ateniendo",
+        "se estarían ateniendo"
+      ]
+    },
+    "apoderarse": {
+      "presentIndicative": [
+        "me apodero",
+        "te apoderas",
+        "se apodera",
+        "nos apoderamos",
+        "os apoderáis",
+        "se apoderan"
+      ],
+      "preteritIndicative": [
+        "me apoderé",
+        "te apoderaste",
+        "se apoderó",
+        "nos apoderamos",
+        "os apoderasteis",
+        "se apoderaron"
+      ],
+      "imperfectIndicative": [
+        "me apoderaba",
+        "te apoderabas",
+        "se apoderaba",
+        "nos apoderábamos",
+        "os apoderabais",
+        "se apoderaban"
+      ],
+      "futureIndicative": [
+        "me apoderaré",
+        "te apoderarás",
+        "se apoderará",
+        "nos apoderaremos",
+        "os apoderaréis",
+        "se apoderarán"
+      ],
+      "conditionalIndicative": [
+        "me apoderaría",
+        "te apoderarías",
+        "se apoderaría",
+        "nos apoderaríamos",
+        "os apoderaríais",
+        "se apoderarían"
+      ],
+      "presentPerfect": [
+        "me he apoderado",
+        "te has apoderado",
+        "se ha apoderado",
+        "nos hemos apoderado",
+        "os habéis apoderado",
+        "se han apoderado"
+      ],
+      "pastPerfect": [
+        "me había apoderado",
+        "te habías apoderado",
+        "se había apoderado",
+        "nos habíamos apoderado",
+        "os habíais apoderado",
+        "se habían apoderado"
+      ],
+      "preteritPerfect": [
+        "me hube apoderado",
+        "te hubiste apoderado",
+        "se hubo apoderado",
+        "nos hubimos apoderado",
+        "os hubisteis apoderado",
+        "se hubieron apoderado"
+      ],
+      "futurePerfect": [
+        "me habré apoderado",
+        "te habrás apoderado",
+        "se habrá apoderado",
+        "nos habremos apoderado",
+        "os habréis apoderado",
+        "se habrán apoderado"
+      ],
+      "conditionalPerfect": [
+        "me habría apoderado",
+        "te habrías apoderado",
+        "se habría apoderado",
+        "nos habríamos apoderado",
+        "os habríais apoderado",
+        "se habrían apoderado"
+      ],
+      "presentSubjunctive": [
+        "me apodere",
+        "te apoderes",
+        "se apodere",
+        "nos apoderemos",
+        "os apoderéis",
+        "se apoderen"
+      ],
+      "imperfectSubjunctive": [
+        "me apoderara",
+        "te apoderaras",
+        "se apoderara",
+        "nos apoderáramos",
+        "os apoderarais",
+        "se apoderaran"
+      ],
+      "imperfectSubjunctive2": [
+        "me apoderase",
+        "te apoderases",
+        "se apoderase",
+        "nos apoderásemos",
+        "os apoderaseis",
+        "se apoderasen"
+      ],
+      "futureSubjunctive": [
+        "me apoderare",
+        "te apoderares",
+        "se apoderare",
+        "nos apoderáremos",
+        "os apoderareis",
+        "se apoderaren"
+      ],
+      "presentPerfectSubjunctive": [
+        "me haya apoderado",
+        "te hayas apoderado",
+        "se haya apoderado",
+        "nos hayamos apoderado",
+        "os hayáis apoderado",
+        "se hayan apoderado"
+      ],
+      "pastPerfectSubjunctive": [
+        "me hubiera apoderado",
+        "te hubieras apoderado",
+        "se hubiera apoderado",
+        "nos hubiéramos apoderado",
+        "os hubierais apoderado",
+        "se hubieran apoderado"
+      ],
+      "futurePerfectSubjunctive": [
+        "me hubiere apoderado",
+        "te hubieres apoderado",
+        "se hubiere apoderado",
+        "nos hubiéremos apoderado",
+        "os hubiereis apoderado",
+        "se hubieren apoderado"
+      ],
+      "imperative": [
+        "apodérate",
+        "apodérese",
+        "apoderémonos",
+        "apoderaos",
+        "apodérense"
+      ],
+      "negativeImperative": [
+        "no te apoderes",
+        "no se apodere",
+        "no nos apoderemos",
+        "no os apoderéis",
+        "no se apoderen"
+      ],
+      "presentContinuous": [
+        "me estoy apoderando",
+        "te estás apoderando",
+        "se está apoderando",
+        "nos estamos apoderando",
+        "os estáis apoderando",
+        "se están apoderando"
+      ],
+      "preteritContinuous": [
+        "me estuve apoderando",
+        "te estuviste apoderando",
+        "se estuvo apoderando",
+        "nos estuvimos apoderando",
+        "os estuvisteis apoderando",
+        "se estuvieron apoderando"
+      ],
+      "imperfectContinuous": [
+        "me estaba apoderando",
+        "te estabas apoderando",
+        "se estaba apoderando",
+        "nos estábamos apoderando",
+        "os estabais apoderando",
+        "se estaban apoderando"
+      ],
+      "futureContinuous": [
+        "me estaré apoderando",
+        "te estarás apoderando",
+        "se estará apoderando",
+        "nos estaremos apoderando",
+        "os estaréis apoderando",
+        "se estarán apoderando"
+      ],
+      "conditionalContinuous": [
+        "me estaría apoderando",
+        "te estarías apoderando",
+        "se estaría apoderando",
+        "nos estaríamos apoderando",
+        "os estaríais apoderando",
+        "se estarían apoderando"
+      ]
+    },
+    "atreverse": {
+      "presentIndicative": [
+        "me atrevo",
+        "te atreves",
+        "se atreve",
+        "nos atrevemos",
+        "os atrevéis",
+        "se atreven"
+      ],
+      "preteritIndicative": [
+        "me atreví",
+        "te atreviste",
+        "se atrevió",
+        "nos atrevimos",
+        "os atrevisteis",
+        "se atrevieron"
+      ],
+      "imperfectIndicative": [
+        "me atrevía",
+        "te atrevías",
+        "se atrevía",
+        "nos atrevíamos",
+        "os atrevíais",
+        "se atrevían"
+      ],
+      "futureIndicative": [
+        "me atreveré",
+        "te atreverás",
+        "se atreverá",
+        "nos atreveremos",
+        "os atreveréis",
+        "se atreverán"
+      ],
+      "conditionalIndicative": [
+        "me atrevería",
+        "te atreverías",
+        "se atrevería",
+        "nos atreveríamos",
+        "os atreveríais",
+        "se atreverían"
+      ],
+      "presentPerfect": [
+        "me he atrevido",
+        "te has atrevido",
+        "se ha atrevido",
+        "nos hemos atrevido",
+        "os habéis atrevido",
+        "se han atrevido"
+      ],
+      "pastPerfect": [
+        "me había atrevido",
+        "te habías atrevido",
+        "se había atrevido",
+        "nos habíamos atrevido",
+        "os habíais atrevido",
+        "se habían atrevido"
+      ],
+      "preteritPerfect": [
+        "me hube atrevido",
+        "te hubiste atrevido",
+        "se hubo atrevido",
+        "nos hubimos atrevido",
+        "os hubisteis atrevido",
+        "se hubieron atrevido"
+      ],
+      "futurePerfect": [
+        "me habré atrevido",
+        "te habrás atrevido",
+        "se habrá atrevido",
+        "nos habremos atrevido",
+        "os habréis atrevido",
+        "se habrán atrevido"
+      ],
+      "conditionalPerfect": [
+        "me habría atrevido",
+        "te habrías atrevido",
+        "se habría atrevido",
+        "nos habríamos atrevido",
+        "os habríais atrevido",
+        "se habrían atrevido"
+      ],
+      "presentSubjunctive": [
+        "me atreva",
+        "te atrevas",
+        "se atreva",
+        "nos atrevamos",
+        "os atreváis",
+        "se atrevan"
+      ],
+      "imperfectSubjunctive": [
+        "me atreviera",
+        "te atrevieras",
+        "se atreviera",
+        "nos atreviéramos",
+        "os atrevierais",
+        "se atrevieran"
+      ],
+      "imperfectSubjunctive2": [
+        "me atreviese",
+        "te atrevieses",
+        "se atreviese",
+        "nos atreviésemos",
+        "os atrevieseis",
+        "se atreviesen"
+      ],
+      "futureSubjunctive": [
+        "me atreviere",
+        "te atrevieres",
+        "se atreviere",
+        "nos atreviéremos",
+        "os atreviereis",
+        "se atrevieren"
+      ],
+      "presentPerfectSubjunctive": [
+        "me haya atrevido",
+        "te hayas atrevido",
+        "se haya atrevido",
+        "nos hayamos atrevido",
+        "os hayáis atrevido",
+        "se hayan atrevido"
+      ],
+      "pastPerfectSubjunctive": [
+        "me hubiera atrevido",
+        "te hubieras atrevido",
+        "se hubiera atrevido",
+        "nos hubiéramos atrevido",
+        "os hubierais atrevido",
+        "se hubieran atrevido"
+      ],
+      "futurePerfectSubjunctive": [
+        "me hubiere atrevido",
+        "te hubieres atrevido",
+        "se hubiere atrevido",
+        "nos hubiéremos atrevido",
+        "os hubiereis atrevido",
+        "se hubieren atrevido"
+      ],
+      "imperative": [
+        "atrévete",
+        "atrévase",
+        "atrevámonos",
+        "atreveos",
+        "atrévanse"
+      ],
+      "negativeImperative": [
+        "no te atrevas",
+        "no se atreva",
+        "no nos atrevamos",
+        "no os atreváis",
+        "no se atrevan"
+      ],
+      "presentContinuous": [
+        "me estoy atreviendo",
+        "te estás atreviendo",
+        "se está atreviendo",
+        "nos estamos atreviendo",
+        "os estáis atreviendo",
+        "se están atreviendo"
+      ],
+      "preteritContinuous": [
+        "me estuve atreviendo",
+        "te estuviste atreviendo",
+        "se estuvo atreviendo",
+        "nos estuvimos atreviendo",
+        "os estuvisteis atreviendo",
+        "se estuvieron atreviendo"
+      ],
+      "imperfectContinuous": [
+        "me estaba atreviendo",
+        "te estabas atreviendo",
+        "se estaba atreviendo",
+        "nos estábamos atreviendo",
+        "os estabais atreviendo",
+        "se estaban atreviendo"
+      ],
+      "futureContinuous": [
+        "me estaré atreviendo",
+        "te estarás atreviendo",
+        "se estará atreviendo",
+        "nos estaremos atreviendo",
+        "os estaréis atreviendo",
+        "se estarán atreviendo"
+      ],
+      "conditionalContinuous": [
+        "me estaría atreviendo",
+        "te estarías atreviendo",
+        "se estaría atreviendo",
+        "nos estaríamos atreviendo",
+        "os estaríais atreviendo",
+        "se estarían atreviendo"
+      ]
+    },
+    "quejarse": {
+      "presentIndicative": [
+        "me quejo",
+        "te quejas",
+        "se queja",
+        "nos quejamos",
+        "os quejáis",
+        "se quejan"
+      ],
+      "preteritIndicative": [
+        "me quejé",
+        "te quejaste",
+        "se quejó",
+        "nos quejamos",
+        "os quejasteis",
+        "se quejaron"
+      ],
+      "imperfectIndicative": [
+        "me quejaba",
+        "te quejabas",
+        "se quejaba",
+        "nos quejábamos",
+        "os quejabais",
+        "se quejaban"
+      ],
+      "futureIndicative": [
+        "me quejaré",
+        "te quejarás",
+        "se quejará",
+        "nos quejaremos",
+        "os quejaréis",
+        "se quejarán"
+      ],
+      "conditionalIndicative": [
+        "me quejaría",
+        "te quejarías",
+        "se quejaría",
+        "nos quejaríamos",
+        "os quejaríais",
+        "se quejarían"
+      ],
+      "presentPerfect": [
+        "me he quejado",
+        "te has quejado",
+        "se ha quejado",
+        "nos hemos quejado",
+        "os habéis quejado",
+        "se han quejado"
+      ],
+      "pastPerfect": [
+        "me había quejado",
+        "te habías quejado",
+        "se había quejado",
+        "nos habíamos quejado",
+        "os habíais quejado",
+        "se habían quejado"
+      ],
+      "preteritPerfect": [
+        "me hube quejado",
+        "te hubiste quejado",
+        "se hubo quejado",
+        "nos hubimos quejado",
+        "os hubisteis quejado",
+        "se hubieron quejado"
+      ],
+      "futurePerfect": [
+        "me habré quejado",
+        "te habrás quejado",
+        "se habrá quejado",
+        "nos habremos quejado",
+        "os habréis quejado",
+        "se habrán quejado"
+      ],
+      "conditionalPerfect": [
+        "me habría quejado",
+        "te habrías quejado",
+        "se habría quejado",
+        "nos habríamos quejado",
+        "os habríais quejado",
+        "se habrían quejado"
+      ],
+      "presentSubjunctive": [
+        "me queje",
+        "te quejes",
+        "se queje",
+        "nos quejemos",
+        "os quejéis",
+        "se quejen"
+      ],
+      "imperfectSubjunctive": [
+        "me quejara",
+        "te quejaras",
+        "se quejara",
+        "nos quejáramos",
+        "os quejarais",
+        "se quejaran"
+      ],
+      "imperfectSubjunctive2": [
+        "me quejase",
+        "te quejases",
+        "se quejase",
+        "nos quejásemos",
+        "os quejaseis",
+        "se quejasen"
+      ],
+      "futureSubjunctive": [
+        "me quejare",
+        "te quejares",
+        "se quejare",
+        "nos quejáremos",
+        "os quejareis",
+        "se quejaren"
+      ],
+      "presentPerfectSubjunctive": [
+        "me haya quejado",
+        "te hayas quejado",
+        "se haya quejado",
+        "nos hayamos quejado",
+        "os hayáis quejado",
+        "se hayan quejado"
+      ],
+      "pastPerfectSubjunctive": [
+        "me hubiera quejado",
+        "te hubieras quejado",
+        "se hubiera quejado",
+        "nos hubiéramos quejado",
+        "os hubierais quejado",
+        "se hubieran quejado"
+      ],
+      "futurePerfectSubjunctive": [
+        "me hubiere quejado",
+        "te hubieres quejado",
+        "se hubiere quejado",
+        "nos hubiéremos quejado",
+        "os hubiereis quejado",
+        "se hubieren quejado"
+      ],
+      "imperative": [
+        "quéjate",
+        "quéjese",
+        "quejémonos",
+        "quejaos",
+        "quéjense"
+      ],
+      "negativeImperative": [
+        "no te quejes",
+        "no se queje",
+        "no nos quejemos",
+        "no os quejéis",
+        "no se quejen"
+      ],
+      "presentContinuous": [
+        "me estoy quejando",
+        "te estás quejando",
+        "se está quejando",
+        "nos estamos quejando",
+        "os estáis quejando",
+        "se están quejando"
+      ],
+      "preteritContinuous": [
+        "me estuve quejando",
+        "te estuviste quejando",
+        "se estuvo quejando",
+        "nos estuvimos quejando",
+        "os estuvisteis quejando",
+        "se estuvieron quejando"
+      ],
+      "imperfectContinuous": [
+        "me estaba quejando",
+        "te estabas quejando",
+        "se estaba quejando",
+        "nos estábamos quejando",
+        "os estabais quejando",
+        "se estaban quejando"
+      ],
+      "futureContinuous": [
+        "me estaré quejando",
+        "te estarás quejando",
+        "se estará quejando",
+        "nos estaremos quejando",
+        "os estaréis quejando",
+        "se estarán quejando"
+      ],
+      "conditionalContinuous": [
+        "me estaría quejando",
+        "te estarías quejando",
+        "se estaría quejando",
+        "nos estaríamos quejando",
+        "os estaríais quejando",
+        "se estarían quejando"
+      ]
+    }
+  }
+}

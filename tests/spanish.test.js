@@ -86,3 +86,45 @@ test('Spanish labels use observed levels, retain unlisted verbs, and do not inve
   assert.equal(nodes.roots.value, 'zurcir');
   assert.match(nodes.translation.innerHTML, /Not rated/);
 });
+
+test('linguistic audit repairs wrong roots, empty tables and pronominal forms', () => {
+  const { context: { verbs }, nodes, search } = app();
+  assert.equal(verbs['bañar'].presentIndicative[0], 'baño');
+  assert.equal(verbs['soñar'].presentIndicative[0], 'sueño');
+  assert.equal(verbs['reñir'].presentIndicative[0], 'riño');
+  assert.equal(verbs['tañer'].presentContinuous[0], 'estoy tañendo');
+  assert.equal(verbs.desperezar.presentIndicative[0], 'desperezo');
+  assert.equal(verbs.abstener, undefined);
+  assert.equal(verbs.abstenerse.presentIndicative[0], 'me abstengo');
+  assert.equal(verbs.atenerse.presentIndicative[0], 'me atengo');
+  assert.equal(verbs.atenerse.imperative[0], 'atente');
+  assert.equal(verbs.quejarse.presentContinuous[0], 'me estoy quejando');
+  assert.equal(verbs.atreverse.imperative[0], 'atrévete');
+  assert.equal(verbs.atreverse.imperative[1], 'atrévase');
+  search('atreverse');
+  assert.match(nodes.conjugations.innerHTML, /yo · me atrevo/);
+  assert.match(nodes.conjugations.innerHTML, /usted · atrévase/);
+  assert.ok(Object.values(verbs).every(table => Object.keys(table).length > 0));
+});
+
+test('compound alternatives, modern spelling, weather and defective verb scope', () => {
+  const { context: { verbs }, nodes, search } = app();
+  assert.equal(verbs.bendecir.presentPerfect[0], 'he bendecido');
+  assert.equal(verbs.expresar.presentPerfect[0], 'he expresado');
+  assert.equal(verbs['freír'].presentPerfect[0], 'he frito / he freído');
+  assert.equal(verbs.describir.presentPerfect[0], 'he descrito / he descripto');
+  assert.equal(verbs.escribir.presentPerfect[0], 'he escrito');
+  assert.equal(verbs.erguir.negativeImperative[0], 'no yergas / no irgas');
+  assert.equal(verbs['reír'].preteritIndicative[2], 'rio');
+  assert.equal(verbs['freír'].preteritIndicative[2], 'frio');
+  assert.equal(verbs.criar.preteritIndicative[0], 'crie');
+  assert.equal(verbs.haber.presentIndicative[2], 'ha');
+  assert.equal(verbs.soler.futureIndicative, undefined);
+  assert.equal(verbs.soler.imperative, undefined);
+  assert.equal(verbs.llover.presentIndicative[0], null);
+  assert.equal(verbs.llover.presentIndicative[2], 'llueve');
+  search('llover');
+  assert.match(nodes.conjugations.innerHTML, /Impersonal · llueve/);
+  assert.doesNotMatch(nodes.conjugations.innerHTML, /yo ·|null|tú ·/);
+  assert.doesNotMatch(nodes.conjugations.innerHTML, /Affirmative imperative/);
+});
