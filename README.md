@@ -68,18 +68,20 @@ workflow. The earlier CNAME-only operation in PR #42 is superseded.
 
 Verified production release on December 1, 2026:
 
-- Source: `ad80115afc19005c4a18875bb75739594693229a`.
-- Successful deployment: [run 46754343447](https://github.com/jacpagan/practica/actions/runs/46754343447).
+- Source: `27fc05f813def12643f91a10ba9f652e1712508e`.
+- Successful deployment: [run 46761165841](https://github.com/jacpagan/practica/actions/runs/46761165841).
 - Operational changes: [draft PR #43](https://github.com/jacpagan/practica/pull/43).
 - The home, Spanish, French and health pages pass HTTPS verification; HTTP
-  redirects to HTTPS. All 16 deployed files match their source SHA-256 hashes.
-- Browser checks passed for language navigation, Spanish person labels and
-  definitions, accent-insensitive French search, English-meaning search,
-  expandable compound tenses and the empty state. The latest update passed
-  nine automated checks plus live French/Spanish level-filter and unrated-entry
-  browser checks. French now contains 524 verbs and sourced vocabulary labels.
-- The homepage, Practica, Puerto Rico, songwriting, Quote Speak and the
-  languages alias all returned HTTP 200 after deployment.
+  redirects to HTTPS. All 20 deployed assets match their source SHA-256 hashes.
+- All 16 automated tests pass. The full conjugation audit checks 115,979
+  displayed cells with no unresolved differences for the documented senses.
+- Browser checks cover French/Spanish speech events, native tense-name audio,
+  slower playback, corrected French compounds and Spanish impersonal forms,
+  bilingual labels, mobile width and clearing audio when no results remain.
+  Changing speed stops playback; the next deliberate Listen uses the new speed.
+- Standard Xbox button, D-pad and stick mappings are tested with simulated
+  input; physical controller hardware was unavailable. Browser speech event
+  checks do not independently certify voice quality or every pronunciation.
 
 This checkout retains the original Spanish repository as `origin`. The
 `verbs` remote stores this combined edition: `git push verbs HEAD:main`.
