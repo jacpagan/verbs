@@ -25,6 +25,14 @@ document.addEventListener('DOMContentLoaded', function () {
     return `<button type="button" class="speak-form" data-voice-index="${index}" aria-label="Listen to ${escapeHtml(text)}" title="Listen">${speakerIcon}</button>`;
   }
 
+  document.getElementById('random-verb')?.addEventListener('click', () => {
+    searchInput.value = '';
+    filterVerbs();
+    const choices = visibleVerbs.filter(v => v !== currentVerb);
+    const next = choices[Math.floor(Math.random() * choices.length)] || visibleVerbs[0];
+    if (next) { rootsSelect.value = next; renderVerb(next); }
+  });
+
   function verbLevel(verb) {
     return cefrData.verbs[verb]?.level || '';
   }
@@ -134,7 +142,7 @@ document.addEventListener('DOMContentLoaded', function () {
                   const spoken = globalThis.VerbAudio?.formSpeech(form, languageConfig.locale, key, person, impersonal) || form;
                   voiceItems.push({ id: key + ':' + person, display: spoken, spoken,
                     context: tenseLabels[key] || key });
-                  return `<span class="verb-form" data-voice-row="${index}" lang="${languageConfig.locale}"><span class="form-text">${escapeHtml(label + form)}</span>${speakButton(index, spoken)}</span>`;
+                  return `<button type="button" class="verb-form form-play" data-voice-index="${index}" data-voice-row="${index}" lang="${languageConfig.locale}" aria-label="Listen to ${escapeHtml(spoken)}"><span class="form-text">${escapeHtml(label + form)}</span><span aria-hidden="true">${speakerIcon}</span></button>`;
                 }).join('')}</td>
               </tr>
             `;

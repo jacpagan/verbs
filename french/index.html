@@ -53,30 +53,7 @@
         </details>
       </section>
 
-      <section id="listen-panel" class="listen-panel" aria-label="Pronunciation practice">
-        <div class="listen-topline">
-          <p class="listen-eyebrow">Listen &amp; repeat</p>
-        </div>
-        <div class="listen-focus">
-          <div><p id="listen-context" class="listen-context">Choose a verb</p><p id="listen-word" class="listen-word">Ready when you are</p></div>
-          <div class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
-        <div class="listen-controls" aria-label="Audio controls">
-          <button type="button" id="audio-listen" class="audio-action audio-primary">Listen</button>
-          <button type="button" id="audio-repeat" class="audio-action" disabled>Repeat</button>
-          <button type="button" id="audio-slow" class="audio-action" aria-pressed="false">Slower: off</button>
-          <button type="button" id="audio-stop" class="audio-action" disabled>Stop</button>
-        </div>
-        <div class="listen-bottomline">
-          <div class="form-navigation"><button type="button" id="audio-previous">Previous form</button><button type="button" id="audio-next">Next form</button></div>
-          <p id="listen-status" class="listen-status" role="status" aria-live="polite">Choose a form and listen.</p>
-        </div>
-        <details class="listen-help">
-          <summary>About pronunciation</summary>
-          <p>Tap a speaker beside any verb, form, or tense name to hear it. Use Slower for a gentler pace, or Repeat to hear the last item again. Changing speed stops audio; choose Listen when you’re ready.</p>
-          <p>Speech uses an available French or Spanish device/browser voice. Audio gives one model example for a row: the first listed variant, with a single subject and masculine forms where agreement is shown. Voice quality varies by device.</p>
-        </details>
-      </section>
+      <div class="quick-audio"><button id="random-verb" type="button">Random verb</button><label>Voice <select id="voice-choice" aria-label="Pronunciation voice"></select></label><button id="stop-speech" type="button">Stop audio</button><p id="speech-status" role="status">Tap any verb form to hear it.</p></div>
 
       <section class="results" aria-live="polite">
         <div id="translation" class="verb-summary" role="status">Loading verbs...</div>

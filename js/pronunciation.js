@@ -30,170 +30,46 @@
 
   const api = { cleanSpeech, formSpeech, chooseVoice };
 
-  api.mount = function (win) {
-    const doc = win.document;
-    const panel = doc.getElementById('listen-panel');
-    if (!panel) return;
-    const synth = win.speechSynthesis;
-    const supported = !!(synth && win.SpeechSynthesisUtterance);
-    const title = doc.getElementById('listen-word');
-    const context = doc.getElementById('listen-context');
-    const status = doc.getElementById('listen-status');
-    const buttons = Object.fromEntries(['listen', 'stop', 'repeat', 'slow'].map(name => [name, doc.getElementById('audio-' + name)]));
-    let items = [], active = 0, locale = 'fr', verb = '';
-    let last = null, speaking = false, utterance = null, generation = 0;
-    let slow = false;
-    try { slow = win.localStorage.getItem('verbs-slow-speech') === 'true'; } catch (_) { /* Storage is optional. */ }
-
-    function message(text) { status.textContent = text; }
-    function voices() { return supported ? synth.getVoices() : []; }
-    function updateControls() {
-      buttons.listen.disabled = !supported || !items.length;
-      buttons.repeat.disabled = !supported || !last;
-      buttons.stop.disabled = !speaking;
-      buttons.slow.disabled = !supported;
-      buttons.slow.setAttribute('aria-pressed', String(slow));
-      buttons.slow.textContent = slow ? 'Slower: on' : 'Slower: off';
-      doc.getElementById('audio-previous').disabled = !items.length;
-      doc.getElementById('audio-next').disabled = !items.length;
-      panel.classList.toggle('is-speaking', speaking);
-      for (const button of doc.querySelectorAll('[data-voice-index]')) button.disabled = !supported;
+  api.mount = function(win) {
+    const doc = win.document, status = doc.getElementById('speech-status');
+    if (!status) return;
+    const synth = win.speechSynthesis, choice = doc.getElementById('voice-choice');
+    let items = [], locale = 'fr', active = null, token = 0;
+    function stop() { token++; synth?.cancel(); active?.classList.remove('is-audio-selected'); active = null; }
+    function voices() {
+      const available = synth?.getVoices().filter(v => v.lang.toLowerCase().startsWith(locale)) || [];
+      const saved = choice.value;
+      available.sort((a,b) => Number(/enhanced|premium|natural|neural|online|google/i.test(b.name)) - Number(/enhanced|premium|natural|neural|online|google/i.test(a.name)));
+      choice.replaceChildren();
+      if (!available.length) choice.add(new win.Option('Device default', ''));
+      for (const voice of available) choice.add(new win.Option(voice.name + ' · ' + voice.lang, voice.voiceURI));
+      if (available.some(v => v.voiceURI === saved)) choice.value = saved;
     }
-    function stop(announce = true) {
-      generation += 1;
-      if (supported) synth.cancel();
-      utterance = null;
-      speaking = false;
-      if (announce) message('Stopped. Ready when you are.');
-      updateControls();
-    }
-    function select(index, reveal = false) {
-      if (!items.length) return;
-      stop(false);
-      active = (index + items.length) % items.length;
-      const item = items[active];
-      title.textContent = item.display;
-      title.lang = locale;
-      context.textContent = item.context;
-      doc.querySelectorAll('.is-audio-selected').forEach(node => node.classList.remove('is-audio-selected'));
-      const row = doc.querySelector(`[data-voice-row="${active}"]`);
-      if (row) {
-        row.classList.add('is-audio-selected');
-        if (reveal) {
-          const group = row.closest('details');
-          if (group) group.open = true;
-          row.scrollIntoView({ block: 'nearest', behavior: win.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-        }
-      }
-      message('Ready. Listen, then say it back.');
-      updateControls();
-    }
-    function speak(item) {
-      if (!supported || !item) return;
-      stop(false);
-      const available = voices();
-      const voice = chooseVoice(available, locale);
-      if (available.length && !voice) {
-        message(`No ${locale === 'fr' ? 'French' : 'Spanish'} voice is available. Add one in your device's speech settings or try another browser.`);
-        return;
-      }
-      const token = generation;
-      utterance = new win.SpeechSynthesisUtterance(item.spoken);
-      utterance.lang = voice?.lang || (locale === 'fr' ? 'fr-FR' : 'es-ES');
-      if (voice) utterance.voice = voice;
-      utterance.rate = slow ? 0.72 : 1;
-      utterance.pitch = 1;
-      utterance.onstart = function () {
-        if (token !== generation) return;
-        speaking = true;
-        message(slow ? 'Listening slowly…' : 'Listening…');
-        updateControls();
-      };
-      utterance.onend = function () {
-        if (token !== generation) return;
-        speaking = false;
-        utterance = null;
-        message('Your turn. Say it back, or choose Repeat.');
-        updateControls();
-      };
-      utterance.onerror = function (event) {
-        if (token !== generation) return;
-        speaking = false;
-        utterance = null;
-        message(event.error === 'not-allowed' ? 'Click Listen once to enable audio in this browser.'
-          : event.error === 'language-unavailable' || event.error === 'voice-unavailable'
-            ? 'This language voice is unavailable. Add a voice in your device’s speech settings.'
-            : 'Audio could not play. Try Listen again or use another browser.');
-        updateControls();
-      };
-      last = { ...item };
-      speaking = true;
-      message('Starting the voice…');
-      updateControls();
-      try { synth.speak(utterance); } catch (_) {
-        speaking = false;
-        message('Audio could not start. Try another browser.');
-        updateControls();
-      }
-    }
-    function action(name) {
-      if (name === 'listen') speak(items[active]);
-      else if (name === 'repeat') {
-        if (last) {
-          const replay = last;
-          const index = items.findIndex(item => item.id === replay.id);
-          if (index >= 0) select(index, true);
-          speak(replay);
-        }
-      }
-      else if (name === 'stop') stop();
-      else if (name === 'slow') {
-        stop(false);
-        slow = !slow;
-        try { win.localStorage.setItem('verbs-slow-speech', String(slow)); } catch (_) { /* Optional. */ }
-        updateControls();
-        message(slow ? 'Slow voice on. Choose Listen to hear it.' : 'Normal speed. Choose Listen to hear it.');
-      } else if (name === 'previousItem') select(active - 1, true);
-      else if (name === 'nextItem') select(active + 1, true);
-      else if (name === 'previousVerb' || name === 'nextVerb') {
-        stop(false);
-        navigateVerb?.(name === 'previousVerb' ? -1 : 1);
-      }
-    }
-    for (const [name, button] of Object.entries(buttons)) button.addEventListener('click', () => action(name));
-    doc.getElementById('audio-previous').addEventListener('click', () => action('previousItem'));
-    doc.getElementById('audio-next').addEventListener('click', () => action('nextItem'));
+    doc.getElementById('stop-speech').addEventListener('click', () => { stop(); status.textContent = 'Audio stopped.'; });
+    choice.addEventListener('change', () => { stop(); status.textContent = 'Voice selected. Tap a form to try it.'; });
     doc.addEventListener('click', event => {
       const button = event.target.closest?.('[data-voice-index]');
       if (!button) return;
-      select(Number(button.dataset.voiceIndex));
-      speak(items[active]);
+      stop();
+      const item = items[Number(button.dataset.voiceIndex)];
+      if (!synth || !win.SpeechSynthesisUtterance) { status.textContent = 'Speech is unavailable in this browser.'; return; }
+      if (!item) return;
+      const utterance = new win.SpeechSynthesisUtterance(item.spoken);
+      utterance.lang = locale === 'fr' ? 'fr-FR' : 'es-ES';
+      const voice = synth.getVoices().find(v => v.voiceURI === choice.value);
+      if (voice) utterance.voice = voice;
+      const generation = token;
+      active = button; active.classList.add('is-audio-selected');
+      status.textContent = 'Playing: ' + item.display;
+      utterance.onend = () => { if (generation === token) { status.textContent = 'Your turn. Say it back.'; active?.classList.remove('is-audio-selected'); } };
+      utterance.onerror = () => { if (generation === token) status.textContent = 'Voice unavailable. Choose another voice or browser.'; };
+      synth.speak(utterance);
     });
-    doc.addEventListener('visibilitychange', () => { if (doc.hidden) stop(false); });
-    win.addEventListener('pagehide', () => stop(false));
-    if (supported) synth.addEventListener('voiceschanged', updateControls);
-
-    api.setItems = function (nextItems, options) {
-      const same = options.verb === verb;
-      const priorId = same ? items[active]?.id : null;
-      if (!same) { stop(false); last = null; }
-      items = nextItems;
-      locale = options.locale;
-      verb = options.verb;
-      const index = priorId ? items.findIndex(item => item.id === priorId) : 0;
-      select(index < 0 ? 0 : index);
-      if (!supported) message('Speech is unavailable in this browser. Try Safari, Chrome or Edge.');
-    };
-    api.clear = function () {
-      stop(false);
-      items = [];
-      last = null;
-      title.textContent = 'Choose a verb';
-      context.textContent = 'Pronunciation practice';
-      message('Change the filters to find a verb.');
-      updateControls();
-    };
-    updateControls();
+    api.setItems = (next, options) => { stop(); items = next; locale = options.locale; voices(); status.textContent = 'Tap any verb form to hear it.'; };
+    api.clear = () => { stop(); items = []; };
+    synth?.addEventListener('voiceschanged', voices);
+    win.addEventListener('pagehide', stop);
+    doc.addEventListener('visibilitychange', () => { if(doc.hidden) stop(); });
   };
   return api;
 });
