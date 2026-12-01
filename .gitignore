@@ -1,1 +1,4 @@
 *.json
+
+!french/data/meanings.json
+!french/data/lefff-conjugations.json

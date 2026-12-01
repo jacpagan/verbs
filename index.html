@@ -1,73 +1,39 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta
-      name="description"
-      content="Search and explore Spanish verb conjugations in a fast, static browser app."
-    >
-    <title>Conjugatronix – Spanish Conjugations</title>
-    <link rel="stylesheet" href="css/style.css">
-  </head>
-  <body>
-    <header class="site-nav">
-      <div class="page-width nav-inner">
-        <a class="brand" href="#">Conjugatronix</a>
-        <p class="nav-copy">Spanish verb lookup</p>
-      </div>
-    </header>
-
-    <main class="page-width app-shell">
-      <section class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow">Spanish verb lookup</p>
-          <h1>Spanish conjugations without friction</h1>
-          <p class="lead">
-            Browse Spanish verb forms, see the English meaning, and filter the list as you type.
-          </p>
-          <p class="hero-note">
-            The first matching verb loads automatically so the page is useful the moment it opens.
-          </p>
-        </div>
-        <div class="hero-panel" aria-hidden="true">
-          <span class="hero-panel-kicker">Fast lookup</span>
-          <strong>Search by root or meaning</strong>
-          <span>Open only the tense groups you need.</span>
-        </div>
-      </section>
-
-      <section class="controls-panel" aria-label="Verb filters">
-        <div class="controls-grid">
-          <div class="field">
-            <label for="verb-search">Filter verbs</label>
-            <input
-              type="search"
-              id="verb-search"
-              placeholder="Start typing a verb or meaning"
-              autocomplete="off"
-            >
-          </div>
-          <div class="field">
-            <label for="roots">Select a verb</label>
-            <select id="roots" aria-label="Select a verb"></select>
-          </div>
-        </div>
-      </section>
-
-      <section class="results" aria-live="polite">
-        <div id="translation" class="verb-summary" role="status">Loading verbs...</div>
-        <div id="results-meta" class="results-meta"></div>
-        <div id="conjugations" class="conjugations"></div>
-      </section>
-    </main>
-
-    <footer class="page-width footer">
-      <p>Powered by Conjugatronix. Built for quick verb lookup.</p>
-    </footer>
-
-    <script defer src="js/verbs.js"></script>
-    <script defer src="js/definitions.js"></script>
-    <script defer src="js/script.js"></script>
-  </body>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Look up Spanish and French verb conjugations and English meanings. Free, fast, and available without an account.">
+  <title>Conjugatronix — Spanish &amp; French verbs</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-nav"><div class="page-width nav-inner">
+    <a class="brand" href="./">Conjugatronix</a>
+    <a class="nav-copy" href="https://jpagan.com">By Jose Pagan</a>
+  </div></header>
+  <main class="page-width app-shell language-home">
+    <section class="home-intro">
+      <p class="eyebrow">A word away</p>
+      <h1>Find the verb.<br>Find your words.</h1>
+      <p>Spanish and French conjugations, with English meanings.<br>Choose a language to start looking things up.</p>
+    </section>
+    <div class="language-grid">
+      <a class="language-card" href="spanish/">
+        <span class="language-native" lang="es">Español</span><h2>Spanish</h2>
+        <p>477 verbs · Search by verb or English meaning</p>
+        <span class="language-example" lang="es">hablo · hablas · habla</span>
+        <span class="language-action">Explore Spanish</span>
+      </a>
+      <a class="language-card" href="french/">
+        <span class="language-native" lang="fr">Français</span><h2>French</h2>
+        <p>185 verbs · Search with or without accents</p>
+        <span class="language-example" lang="fr">je parle · tu parles · il parle</span>
+        <span class="language-action">Explore French</span>
+      </a>
+    </div>
+    <p class="home-note">Free to use. No account needed.</p>
+  </main>
+  <footer class="page-width footer"><p><a href="https://jpagan.com">jpagan.com</a> · <a href="https://languages.jpagan.com">Practice with Quote Speak</a> · <a href="https://github.com/jacpagan/verbs">Source &amp; data credits</a></p></footer>
+</body>
 </html>

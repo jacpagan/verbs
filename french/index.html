@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Search and explore French verb conjugations in a fast, static browser app."
+    >
+    <title>Conjugatronix – French Conjugations</title>
+    <link rel="stylesheet" href="../css/style.css">
+  </head>
+  <body>
+    <header class="site-nav">
+      <div class="page-width nav-inner">
+        <a class="brand" href="../">Conjugatronix</a>
+        <nav aria-label="Languages"><a href="../spanish/">Spanish</a><a href="../french/" aria-current="page">French</a></nav>
+      </div>
+    </header>
+
+    <main class="page-width app-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">French verb lookup</p>
+          <h1>French conjugations without friction</h1>
+          <p class="lead">
+            Browse French verb forms, see the English meaning, and filter the list as you type.
+          </p>
+          <p class="hero-note">
+            The first matching verb loads automatically so the page is useful the moment it opens.
+          </p>
+        </div>
+        <div class="hero-panel" aria-hidden="true">
+          <span class="hero-panel-kicker">Fast lookup</span>
+          <strong>Search by root or meaning</strong>
+          <span>Open only the tense groups you need.</span>
+        </div>
+      </section>
+
+      <section class="controls-panel" aria-label="Verb filters">
+        <div class="controls-grid">
+          <div class="field">
+            <label for="verb-search">Filter verbs</label>
+            <input
+              type="search"
+              id="verb-search"
+              placeholder="Try être, parler, or to speak"
+              autocomplete="off"
+            >
+          </div>
+          <div class="field">
+            <label for="roots">Select a verb</label>
+            <select id="roots" aria-label="Select a verb"></select>
+          </div>
+        </div>
+      </section>
+
+      <section class="results" aria-live="polite">
+        <div id="translation" class="verb-summary" role="status">Loading verbs...</div>
+        <div id="results-meta" class="results-meta"></div>
+        <p class="usage-note">Forms follow je, tu, il/elle/on, nous, vous, ils/elles. With être, (e) marks feminine agreement; nous, vous, and ils/elles show plural forms (polite singular vous takes singular agreement). Some verbs also take avoir in a different sense; the English meaning identifies the sense shown. A preceding direct object can also affect participle agreement.</p>
+        <div id="conjugations" class="conjugations"></div>
+      </section>
+    </main>
+
+    <footer class="page-width footer">
+      <p>Conjugatronix · French edition · <a href="../spanish/">Spanish edition</a> · <a href="https://www.npmjs.com/package/french-verbs-lefff">Lefff verb data</a></p>
+    </footer>
+
+    <script defer src="js/verbs.js"></script>
+    <script defer src="js/definitions.js"></script>
+    <script defer src="js/config.js"></script>
+    <script defer src="../js/script.js"></script>
+  </body>
+</html>
