@@ -424,9 +424,9 @@ select {
 .lookup-hero .eyebrow { margin-bottom: 0.35rem; }
 .verb-form { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.15rem 0.3rem; border-radius: 0.55rem; }
 .form-text { min-width: 0; }
-.speak-form { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 2.25rem; width: 2.25rem; height: 2.25rem; padding: 0.45rem; border: 1px solid transparent; border-radius: 50%; color: var(--accent); background: transparent; cursor: pointer; }
+.speak-form { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 2.75rem; width: 2.75rem; height: 2.75rem; padding: 0.45rem; border: 1px solid transparent; border-radius: 50%; color: var(--accent); background: transparent; cursor: pointer; }
 .speak-form:hover { background: var(--accent-soft); }
-.speak-form:focus-visible, .game-action:focus-visible, .controller-toggle:focus-visible, .form-navigation button:focus-visible { outline: 3px solid #15803d; outline-offset: 3px; }
+.speak-form:focus-visible, .audio-action:focus-visible, .form-navigation button:focus-visible { outline: 3px solid #15803d; outline-offset: 3px; }
 .speak-form svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .is-audio-selected { background: #e9f4e9; box-shadow: inset 3px 0 #4d8851; }
 .tense-label { display: grid; justify-items: start; gap: 0.2rem; }
@@ -435,30 +435,22 @@ select {
 .listen-panel { margin-top: 0.9rem; padding: 1.1rem 1.25rem; border: 1px solid #c5d8c2; border-radius: 1.25rem; background: linear-gradient(120deg, #f7fbf4, #fffdf9); box-shadow: 0 12px 28px rgba(30,65,35,0.05); }
 .listen-topline, .listen-focus, .listen-bottomline { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .listen-eyebrow { margin: 0; color: #37603a; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.09em; text-transform: uppercase; }
-.controller-toggle { padding: 0.45rem 0.7rem; border: 1px solid #c5d8c2; border-radius: 999px; color: #37603a; background: transparent; cursor: pointer; font-size: 0.875rem; }
-.controller-toggle[aria-pressed="true"] { background: #e2efdd; }
 .listen-focus { margin: 0.8rem 0 1rem; }
 .listen-context { margin: 0 0 0.3rem; color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
 .listen-word { margin: 0; color: var(--brand); font: 700 clamp(1.3rem, 3vw, 1.85rem)/1.2 Georgia, serif; overflow-wrap: anywhere; }
 .listen-controls { display: flex; flex-wrap: wrap; gap: 0.55rem; }
-.game-action { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 3rem; padding: 0.55rem 1rem; border: 1px solid #c8d3c3; border-radius: 0.85rem; background: #fff; color: var(--brand); font-weight: 700; cursor: pointer; transition: transform 120ms ease, background 120ms ease; }
-.game-action:active { transform: scale(0.97); }
-.game-primary { min-width: 9rem; color: #fff; background: #285c32; border-color: #285c32; }
-.game-action[aria-pressed="true"] { background: #fff5bf; border-color: #b8a64d; }
+.audio-action { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 3rem; padding: 0.55rem 1rem; border: 1px solid #c8d3c3; border-radius: 0.85rem; background: #fff; color: var(--brand); font-weight: 700; cursor: pointer; transition: transform 120ms ease, background 120ms ease; }
+.audio-action:active { transform: scale(0.97); }
+.audio-primary { min-width: 9rem; color: #fff; background: #285c32; border-color: #285c32; }
+.audio-action[aria-pressed="true"] { background: #e2efdd; border-color: #37603a; }
 button:disabled { cursor: default; opacity: 0.45; }
-.xbox-key { display: inline-flex; width: 1.6rem; height: 1.6rem; align-items: center; justify-content: center; border-radius: 50%; font: 800 0.9rem/1 system-ui, sans-serif; box-shadow: inset 0 -2px rgba(0,0,0,0.15); }
-.key-a { background: #16813a; color: #fff; }
-.key-b { background: #b4252d; color: #fff; }
-.key-x { background: #225fbd; color: #fff; }
-.key-y { background: #f1ce36; color: #29270f; }
 .listen-bottomline { margin-top: 0.85rem; align-items: baseline; flex-wrap: wrap; }
 .form-navigation { display: flex; gap: 0.6rem; }
-.form-navigation button { background: none; color: #37603a; border: 0; padding: 0.35rem 0; text-decoration: underline; text-underline-offset: 0.2rem; font-size: 0.875rem; cursor: pointer; }
+.form-navigation button { min-height: 2.75rem; background: none; color: #37603a; border: 0; padding: 0.35rem 0; text-decoration: underline; text-underline-offset: 0.2rem; font-size: 0.875rem; cursor: pointer; }
 .listen-status { margin: 0; color: #4d6650; font-size: 0.875rem; line-height: 1.5; }
 .listen-help { color: var(--muted); font-size: 0.875rem; line-height: 1.6; margin-top: 0.75rem; }
 .listen-help summary { cursor: pointer; }
 .listen-help p { max-width: 65rem; }
-.controller-status { color: #37603a; }
 .voice-wave { display: flex; align-items: center; gap: 4px; height: 2.5rem; flex: 0 0 auto; }
 .voice-wave i { display: block; width: 4px; height: 8px; border-radius: 4px; background: #8baa83; }
 .is-speaking .voice-wave i { animation: voice-wave 650ms ease-in-out infinite alternate; }
@@ -467,8 +459,8 @@ button:disabled { cursor: default; opacity: 0.45; }
 .is-speaking .voice-wave i:nth-child(4) { animation-delay: -100ms; }
 .is-speaking .voice-wave i:nth-child(5) { animation-delay: -250ms; }
 @keyframes voice-wave { to { height: 32px; background: #387246; } }
-@media (prefers-reduced-motion: reduce) { .is-speaking .voice-wave i { animation: none; height: 18px; } .game-action { transition: none; } }
-@media (max-width: 540px) { .listen-panel { padding: 1rem; } .listen-controls { display: grid; grid-template-columns: 1fr 1fr; } .game-primary { min-width: 0; } .listen-topline { align-items: flex-start; } .controller-toggle { max-width: 9rem; } }
+@media (prefers-reduced-motion: reduce) { .is-speaking .voice-wave i { animation: none; height: 18px; } .audio-action { transition: none; } }
+@media (max-width: 540px) { .listen-panel { padding: 1rem; } .listen-controls { display: grid; grid-template-columns: 1fr 1fr; } .audio-primary { min-width: 0; } .listen-topline { align-items: flex-start; } }
 .level-badge { display: inline-block; margin-left: 0.5rem; padding: 0.25rem 0.55rem; border-radius: 999px; background: var(--accent-soft); color: var(--brand); font-size: 0.8rem; letter-spacing: 0; text-transform: none; }
 .level-method { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.875rem; }
 .verb-note { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.6; }

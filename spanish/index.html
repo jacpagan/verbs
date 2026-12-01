@@ -56,28 +56,25 @@
       <section id="listen-panel" class="listen-panel" aria-label="Pronunciation practice">
         <div class="listen-topline">
           <p class="listen-eyebrow">Listen &amp; repeat</p>
-          <button type="button" id="controller-toggle" class="controller-toggle" aria-pressed="false">Use Xbox controller</button>
         </div>
         <div class="listen-focus">
           <div><p id="listen-context" class="listen-context">Choose a verb</p><p id="listen-word" class="listen-word">Ready when you are</p></div>
           <div class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         </div>
         <div class="listen-controls" aria-label="Audio controls">
-          <button type="button" id="audio-listen" class="game-action game-primary"><span class="xbox-key key-a" aria-hidden="true">A</span> Listen</button>
-          <button type="button" id="audio-repeat" class="game-action" disabled><span class="xbox-key key-x" aria-hidden="true">X</span> Repeat</button>
-          <button type="button" id="audio-slow" class="game-action" aria-pressed="false"><span class="xbox-key key-y" aria-hidden="true">Y</span> Slow</button>
-          <button type="button" id="audio-stop" class="game-action" disabled><span class="xbox-key key-b" aria-hidden="true">B</span> Stop</button>
+          <button type="button" id="audio-listen" class="audio-action audio-primary">Listen</button>
+          <button type="button" id="audio-repeat" class="audio-action" disabled>Repeat</button>
+          <button type="button" id="audio-slow" class="audio-action" aria-pressed="false">Slower: off</button>
+          <button type="button" id="audio-stop" class="audio-action" disabled>Stop</button>
         </div>
         <div class="listen-bottomline">
           <div class="form-navigation"><button type="button" id="audio-previous">Previous form</button><button type="button" id="audio-next">Next form</button></div>
           <p id="listen-status" class="listen-status" role="status" aria-live="polite">Choose a form and listen.</p>
         </div>
         <details class="listen-help">
-          <summary>Controls &amp; voice</summary>
-          <p>Tap any speaker to hear that verb, form, or tense name. A listens, B stops, X repeats the last item, and Y toggles slower speech. Keyboard A/B/X/Y also work outside text fields.</p>
-          <p>With a standard Xbox-style controller: D-pad up/down selects forms; left/right or LB/RB changes verbs. Press A when you want to hear the selection. Enable the controller above and press one of its buttons to connect.</p>
+          <summary>About pronunciation</summary>
+          <p>Tap a speaker beside any verb, form, or tense name to hear it. Use Slower for a gentler pace, or Repeat to hear the last item again. Changing speed stops audio; choose Listen when you’re ready.</p>
           <p>Speech uses an available French or Spanish device/browser voice. Audio gives one model example for a row: the first listed variant, with a single subject and masculine forms where agreement is shown. Voice quality varies by device.</p>
-          <p id="controller-status" class="controller-status">Controller off.</p>
         </details>
       </section>
 

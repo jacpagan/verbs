@@ -9,14 +9,14 @@ Production domain: `https://verbs.jpagan.com`.
 2. Filter verbs by root or meaning.
 3. Select a verb to view its conjugations instantly.
 4. Tap a speaker to hear an infinitive, conjugated form, or native tense name.
-   Use A to listen, B to stop, X to repeat, and Y to slow down (buttons, keyboard,
-   or an explicitly enabled standard Xbox-style controller). D-pad up/down
-   selects forms; left/right or LB/RB changes verbs. Selection never autoplays.
+   Listen plays the selected item, Repeat replays the last item, Slower toggles
+   the pace, and Stop ends speech. Selection never autoplays. Use ordinary
+   Tab navigation and Enter/Space to activate buttons.
 
 Tense and mood labels show English alongside Spanish or French. Speech uses
 available device/browser voices; pronunciation quality and availability vary.
 No paid speech API is used. A row with alternatives speaks one model example,
-not every variant. Keyboard shortcuts leave typing fields alone.
+not every variant. No single-letter shortcuts intercept typing.
 
 The December 2026 conjugation audit checks 115,979 displayed cells across both
 languages, with a second lexical comparison and dictionary review of exceptions.
@@ -79,9 +79,14 @@ Verified production release on December 1, 2026:
   slower playback, corrected French compounds and Spanish impersonal forms,
   bilingual labels, mobile width and clearing audio when no results remain.
   Changing speed stops playback; the next deliberate Listen uses the new speed.
-- Standard Xbox button, D-pad and stick mappings are tested with simulated
-  input; physical controller hardware was unavailable. Browser speech event
-  checks do not independently certify voice quality or every pronunciation.
+- Pronunciation follows the relevant Xbox Accessibility Guidelines for
+  [consistent navigation](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/112)
+  and [clear context](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/114):
+  ordinary labeled controls in consistent order, visible focus, 44-pixel minimum
+  speaker targets, explicit playback/speed states, and reduced-motion support.
+  These are design references, not a claim of full XAG conformance. There are
+  no controller features, controller-letter badges or gamepad input handlers.
+  Browser speech checks do not independently certify voice quality.
 
 This checkout retains the original Spanish repository as `origin`. The
 `verbs` remote stores this combined edition: `git push verbs HEAD:main`.

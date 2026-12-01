@@ -22,28 +22,10 @@ test('voice selection stays in the target language and prefers local voices', ()
   assert.equal(audio.chooseVoice([{ name: 'Español', lang: 'es_ES', localService: true }], 'es').name, 'Español');
 });
 
-test('standard Xbox buttons, D-pad and stick use the documented actions once per press', () => {
-  const pad = { mapping: 'standard', buttons: Array.from({ length: 16 }, () => ({ pressed: false, value: 0 })), axes: [0, 0] };
-  const expected = { 0: 'listen', 1: 'stop', 2: 'repeat', 3: 'slow', 4: 'previousVerb', 5: 'nextVerb',
-    12: 'previousItem', 13: 'nextItem', 14: 'previousVerb', 15: 'nextVerb' };
-  for (const [index, action] of Object.entries(expected)) {
-    pad.buttons[index].pressed = true;
-    assert.deepEqual(audio.controllerActions(pad), [action]);
-    assert.deepEqual(audio.risingActions([action], [action]), []);
-    pad.buttons[index].pressed = false;
-  }
-  pad.axes = [0.7, -0.7];
-  assert.deepEqual(audio.controllerActions(pad), ['previousItem', 'nextVerb']);
-  pad.buttons[15].pressed = true;
-  assert.equal(audio.controllerActions(pad).filter(value => value === 'nextVerb').length, 1);
-  assert.deepEqual(audio.controllerActions({ ...pad, mapping: '' }), []);
-});
-
 function player({ available = true, voices = [{ lang: 'fr-FR', localService: true }] } = {}) {
   const nodes = {};
   const docEvents = {};
-  const ids = ['listen-panel', 'listen-word', 'listen-context', 'listen-status', 'controller-status',
-    'controller-toggle', 'audio-listen', 'audio-stop', 'audio-repeat', 'audio-slow', 'audio-previous', 'audio-next'];
+  const ids = ['listen-panel', 'listen-word', 'listen-context', 'listen-status', 'audio-listen', 'audio-stop', 'audio-repeat', 'audio-slow', 'audio-previous', 'audio-next'];
   for (const id of ids) nodes[id] = { textContent: '', disabled: false, events: {}, attributes: {},
     classList: { toggle() {} }, addEventListener(name, fn) { this.events[name] = fn; },
     setAttribute(name, value) { this.attributes[name] = value; } };
@@ -54,8 +36,7 @@ function player({ available = true, voices = [{ lang: 'fr-FR', localService: tru
       addEventListener(name, fn) { docEvents[name] = fn; } },
     speechSynthesis: available ? synth : undefined,
     SpeechSynthesisUtterance: class { constructor(text) { this.text = text; } },
-    localStorage: { getItem: () => null, setItem() {} }, navigator: { getGamepads: () => [] },
-    requestAnimationFrame: () => 1, cancelAnimationFrame() {}, addEventListener() {},
+    localStorage: { getItem: () => null, setItem() {} }, addEventListener() {},
     matchMedia: () => ({ matches: false })
   };
   audio.mount(win);
@@ -100,9 +81,9 @@ test('player listens, changes speed, navigates without autoplay, repeats and sto
   assert.equal(nodes['audio-repeat'].disabled, true);
 });
 
-test('audio shortcuts leave typing alone and missing voices fail clearly', () => {
+test('native keyboard behavior is preserved and missing voices fail clearly', () => {
   const { nodes, synth, docEvents, click } = player({ voices: [{ lang: 'en-US', localService: true }] });
-  docEvents.keydown({ key: 'a', target: { tagName: 'INPUT' }, preventDefault() { throw Error('typing was intercepted'); } });
+  assert.equal(docEvents.keydown, undefined);
   assert.equal(synth.spoken.length, 0);
   click('listen');
   assert.equal(synth.spoken.length, 0);
@@ -110,4 +91,15 @@ test('audio shortcuts leave typing alone and missing voices fail clearly', () =>
   const unsupported = player({ available: false });
   assert.equal(unsupported.nodes['audio-listen'].disabled, true);
   assert.match(unsupported.nodes['listen-status'].textContent, /Speech is unavailable/);
+});
+
+ test('pronunciation UI uses clear ordinary controls without controller conventions', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  for (const language of ['spanish', 'french']) {
+    const html = fs.readFileSync(path.join(__dirname, '..', language, 'index.html'), 'utf8');
+    assert.doesNotMatch(html, /controller|xbox-key|Keyboard A\/B|press X/i);
+    for (const id of ['audio-listen', 'audio-repeat', 'audio-slow', 'audio-stop']) assert.match(html, new RegExp('id="' + id + '"'));
+    assert.match(html, /Slower: off/);
+  }
 });

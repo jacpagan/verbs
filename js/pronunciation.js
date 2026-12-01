@@ -28,28 +28,7 @@
     })[0] || null;
   }
 
-  function controllerActions(pad) {
-    if (!pad || pad.mapping !== 'standard') return [];
-    const map = { 0: 'listen', 1: 'stop', 2: 'repeat', 3: 'slow',
-      4: 'previousVerb', 5: 'nextVerb', 12: 'previousItem', 13: 'nextItem',
-      14: 'previousVerb', 15: 'nextVerb' };
-    const actions = new Set();
-    for (const [index, action] of Object.entries(map)) {
-      const button = pad.buttons[Number(index)];
-      if (button && (button.pressed || button.value > 0.5)) actions.add(action);
-    }
-    if (pad.axes?.[1] < -0.6) actions.add('previousItem');
-    if (pad.axes?.[1] > 0.6) actions.add('nextItem');
-    if (pad.axes?.[0] < -0.6) actions.add('previousVerb');
-    if (pad.axes?.[0] > 0.6) actions.add('nextVerb');
-    return [...actions];
-  }
-
-  function risingActions(current, previous) {
-    return current.filter(action => !previous.includes(action));
-  }
-
-  const api = { cleanSpeech, formSpeech, chooseVoice, controllerActions, risingActions };
+  const api = { cleanSpeech, formSpeech, chooseVoice };
 
   api.mount = function (win) {
     const doc = win.document;
@@ -60,12 +39,10 @@
     const title = doc.getElementById('listen-word');
     const context = doc.getElementById('listen-context');
     const status = doc.getElementById('listen-status');
-    const controllerStatus = doc.getElementById('controller-status');
-    const controllerToggle = doc.getElementById('controller-toggle');
     const buttons = Object.fromEntries(['listen', 'stop', 'repeat', 'slow'].map(name => [name, doc.getElementById('audio-' + name)]));
-    let items = [], active = 0, locale = 'fr', verb = '', navigateVerb = null;
+    let items = [], active = 0, locale = 'fr', verb = '';
     let last = null, speaking = false, utterance = null, generation = 0;
-    let slow = false, enabled = false, frame = null, previous = [], connected = false;
+    let slow = false;
     try { slow = win.localStorage.getItem('verbs-slow-speech') === 'true'; } catch (_) { /* Storage is optional. */ }
 
     function message(text) { status.textContent = text; }
@@ -76,6 +53,9 @@
       buttons.stop.disabled = !speaking;
       buttons.slow.disabled = !supported;
       buttons.slow.setAttribute('aria-pressed', String(slow));
+      buttons.slow.textContent = slow ? 'Slower: on' : 'Slower: off';
+      doc.getElementById('audio-previous').disabled = !items.length;
+      doc.getElementById('audio-next').disabled = !items.length;
       panel.classList.toggle('is-speaking', speaking);
       for (const button of doc.querySelectorAll('[data-voice-index]')) button.disabled = !supported;
     }
@@ -133,7 +113,7 @@
         if (token !== generation) return;
         speaking = false;
         utterance = null;
-        message('Your turn. Say it back, or press X to hear it again.');
+        message('Your turn. Say it back, or choose Repeat.');
         updateControls();
       };
       utterance.onerror = function (event) {
@@ -172,7 +152,7 @@
         slow = !slow;
         try { win.localStorage.setItem('verbs-slow-speech', String(slow)); } catch (_) { /* Optional. */ }
         updateControls();
-        message(slow ? 'Slow voice on. Press A or Listen to hear it.' : 'Normal speed. Press A or Listen to hear it.');
+        message(slow ? 'Slow voice on. Choose Listen to hear it.' : 'Normal speed. Choose Listen to hear it.');
       } else if (name === 'previousItem') select(active - 1, true);
       else if (name === 'nextItem') select(active + 1, true);
       else if (name === 'previousVerb' || name === 'nextVerb') {
@@ -189,56 +169,8 @@
       select(Number(button.dataset.voiceIndex));
       speak(items[active]);
     });
-    doc.addEventListener('keydown', event => {
-      if (event.repeat || event.ctrlKey || event.metaKey || event.altKey
-          || /INPUT|SELECT|TEXTAREA/.test(event.target.tagName) || event.target.isContentEditable) return;
-      const name = { a: 'listen', b: 'stop', x: 'repeat', y: 'slow', Escape: 'stop' }[event.key.length === 1 ? event.key.toLowerCase() : event.key];
-      if (!name) return;
-      event.preventDefault();
-      action(name);
-    });
-
-    function poll() {
-      if (!enabled) return;
-      let pads;
-      try { pads = [...win.navigator.getGamepads()].filter(Boolean); } catch (_) {
-        controllerStatus.textContent = 'Controller input is unavailable in this browser.';
-        enabled = false;
-        controllerToggle.setAttribute('aria-pressed', 'false');
-        return;
-      }
-      const pad = pads.find(value => value.mapping === 'standard');
-      if (!pad) {
-        previous = [];
-        if (connected) stop(false);
-        connected = false;
-        controllerStatus.textContent = pads.length ? 'This controller needs a standard mapping. Tap controls still work.' : 'Press a button on your connected controller.';
-      } else {
-        connected = true;
-        controllerStatus.textContent = 'Controller ready · D-pad up/down: forms · left/right: verbs';
-        const current = controllerActions(pad);
-        if (!doc.hidden) for (const name of risingActions(current, previous)) action(name);
-        previous = current;
-      }
-      frame = win.requestAnimationFrame(poll);
-    }
-    controllerToggle.addEventListener('click', () => {
-      if (!win.navigator.getGamepads) {
-        controllerStatus.textContent = 'This browser does not support controllers. Tap controls still work.';
-        return;
-      }
-      enabled = !enabled;
-      controllerToggle.setAttribute('aria-pressed', String(enabled));
-      controllerToggle.textContent = enabled ? 'Controller on' : 'Use Xbox controller';
-      previous = [];
-      if (enabled) poll();
-      else {
-        win.cancelAnimationFrame(frame);
-        controllerStatus.textContent = 'Controller off.';
-      }
-    });
     doc.addEventListener('visibilitychange', () => { if (doc.hidden) stop(false); });
-    win.addEventListener('pagehide', () => { enabled = false; win.cancelAnimationFrame(frame); stop(false); });
+    win.addEventListener('pagehide', () => stop(false));
     if (supported) synth.addEventListener('voiceschanged', updateControls);
 
     api.setItems = function (nextItems, options) {
@@ -248,7 +180,6 @@
       items = nextItems;
       locale = options.locale;
       verb = options.verb;
-      navigateVerb = options.navigateVerb;
       const index = priorId ? items.findIndex(item => item.id === priorId) : 0;
       select(index < 0 ? 0 : index);
       if (!supported) message('Speech is unavailable in this browser. Try Safari, Chrome or Edge.');

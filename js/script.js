@@ -25,14 +25,6 @@ document.addEventListener('DOMContentLoaded', function () {
     return `<button type="button" class="speak-form" data-voice-index="${index}" aria-label="Listen to ${escapeHtml(text)}" title="Listen">${speakerIcon}</button>`;
   }
 
-  function navigateVerb(step) {
-    if (!visibleVerbs.length) return;
-    const index = visibleVerbs.indexOf(currentVerb);
-    const next = visibleVerbs[(index + step + visibleVerbs.length) % visibleVerbs.length];
-    rootsSelect.value = next;
-    renderVerb(next);
-  }
-
   function verbLevel(verb) {
     return cefrData.verbs[verb]?.level || '';
   }
@@ -175,7 +167,7 @@ document.addEventListener('DOMContentLoaded', function () {
       .join('');
 
     conjugationsEl.innerHTML = groupMarkup;
-    globalThis.VerbAudio?.setItems?.(voiceItems, { locale: languageConfig.locale, verb: verbName, navigateVerb });
+    globalThis.VerbAudio?.setItems?.(voiceItems, { locale: languageConfig.locale, verb: verbName });
     updateResultsMeta(
       visibleVerbs.length === verbNames.length
         ? `${visibleVerbs.length} verbs`
