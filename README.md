@@ -54,14 +54,16 @@ workflow. The earlier CNAME-only operation in PR #42 is superseded.
 
 Verified production release on December 1, 2026:
 
-- Source: `f69e0dcba8ce50d861541aa8109e783aa6001790`.
-- Successful deployment: [run 46752486471](https://github.com/jacpagan/practica/actions/runs/46752486471).
+- Source: `ad80115afc19005c4a18875bb75739594693229a`.
+- Successful deployment: [run 46754343447](https://github.com/jacpagan/practica/actions/runs/46754343447).
 - Operational changes: [draft PR #43](https://github.com/jacpagan/practica/pull/43).
 - The home, Spanish, French and health pages pass HTTPS verification; HTTP
-  redirects to HTTPS. All 13 deployed files match their source SHA-256 hashes.
+  redirects to HTTPS. All 16 deployed files match their source SHA-256 hashes.
 - Browser checks passed for language navigation, Spanish person labels and
   definitions, accent-insensitive French search, English-meaning search,
-  expandable compound tenses and the empty state.
+  expandable compound tenses and the empty state. The latest update passed
+  nine automated checks plus live French/Spanish level-filter and unrated-entry
+  browser checks. French now contains 524 verbs and sourced vocabulary labels.
 - The homepage, Practica, Puerto Rico, songwriting, Quote Speak and the
   languages alias all returned HTTP 200 after deployment.
 
