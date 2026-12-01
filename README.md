@@ -34,6 +34,15 @@ record: `verbs` / `CNAME` / `jacpagan.github.io` / TTL 300. Enable Enforce HTTPS
 after GitHub provisions the certificate. Existing `jpagan.com` and
 `languages.jpagan.com` records are independent and should be preserved.
 
+AWS access is available through the existing production GitHub Actions OIDC
+role in `jacpagan/practica`, even when local AWS CLI credentials are invalid.
+The isolated `codex/verbs-dns` operational branch and
+[draft PR #42](https://github.com/jacpagan/practica/pull/42) record the exact
+inspect/apply operation for this CNAME. It creates only an absent record and
+refuses to overwrite a different target. It does not provision AWS hosting or
+change the existing application servers. Do not merge the branch-specific
+debug workflow over Practica's general debug workflow.
+
 This checkout retains the original Spanish repository as `origin`. The
 `verbs` remote publishes this combined edition: `git push verbs HEAD:main`.
 
