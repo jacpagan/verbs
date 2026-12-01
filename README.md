@@ -46,6 +46,19 @@ Releases live under `/opt/verbs/releases/<source-commit>` with an atomic
 Do not merge this branch-specific workflow over Practica's general debug
 workflow. The earlier CNAME-only operation in PR #42 is superseded.
 
+Verified production release on December 1, 2026:
+
+- Source: `f69e0dcba8ce50d861541aa8109e783aa6001790`.
+- Successful deployment: [run 46752486471](https://github.com/jacpagan/practica/actions/runs/46752486471).
+- Operational changes: [draft PR #43](https://github.com/jacpagan/practica/pull/43).
+- The home, Spanish, French and health pages pass HTTPS verification; HTTP
+  redirects to HTTPS. All 13 deployed files match their source SHA-256 hashes.
+- Browser checks passed for language navigation, Spanish person labels and
+  definitions, accent-insensitive French search, English-meaning search,
+  expandable compound tenses and the empty state.
+- The homepage, Practica, Puerto Rico, songwriting, Quote Speak and the
+  languages alias all returned HTTP 200 after deployment.
+
 This checkout retains the original Spanish repository as `origin`. The
 `verbs` remote stores this combined edition: `git push verbs HEAD:main`.
 Production updates also require updating the pinned source commit and hashes
