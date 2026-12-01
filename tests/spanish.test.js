@@ -58,7 +58,7 @@ test('all HTML asset and navigation references resolve locally', () => {
     const html = fs.readFileSync(path.join(root, page), 'utf8');
     for (const match of html.matchAll(/(?:href|src)="([^"#]+)"/g)) {
       if (/^https?:/.test(match[1])) continue;
-      assert.ok(fs.existsSync(path.resolve(root, path.dirname(page), match[1])), `${page}: ${match[1]}`);
+      assert.ok(fs.existsSync(path.resolve(root, path.dirname(page), match[1].split("?")[0])), `${page}: ${match[1]}`);
     }
   }
 });
