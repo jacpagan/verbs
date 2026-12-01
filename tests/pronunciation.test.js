@@ -74,7 +74,11 @@ test('player listens, changes speed, navigates without autoplay, repeats and sto
   assert.equal(synth.spoken.at(-1).lang, 'fr-FR');
   assert.equal(synth.spoken.at(-1).rate, 1);
   assert.equal(nodes['audio-stop'].disabled, false);
+  const beforeSpeedChange = synth.spoken.length;
   click('slow');
+  assert.equal(synth.spoken.length, beforeSpeedChange);
+  assert.equal(nodes['audio-stop'].disabled, true);
+  click('listen');
   assert.equal(synth.spoken.at(-1).rate, 0.72);
   const count = synth.spoken.length;
   click('next');

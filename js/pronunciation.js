@@ -168,12 +168,11 @@
       }
       else if (name === 'stop') stop();
       else if (name === 'slow') {
-        const wasSpeaking = speaking;
+        stop(false);
         slow = !slow;
         try { win.localStorage.setItem('verbs-slow-speech', String(slow)); } catch (_) { /* Optional. */ }
         updateControls();
-        message(slow ? 'Slow voice on.' : 'Normal speed.');
-        if (wasSpeaking) speak(last || items[active]);
+        message(slow ? 'Slow voice on. Press A or Listen to hear it.' : 'Normal speed. Press A or Listen to hear it.');
       } else if (name === 'previousItem') select(active - 1, true);
       else if (name === 'nextItem') select(active + 1, true);
       else if (name === 'previousVerb' || name === 'nextVerb') {
