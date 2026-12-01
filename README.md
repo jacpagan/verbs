@@ -68,8 +68,8 @@ workflow. The earlier CNAME-only operation in PR #42 is superseded.
 
 Verified production release on December 1, 2026:
 
-- Source: `27fc05f813def12643f91a10ba9f652e1712508e`.
-- Successful deployment: [run 46761165841](https://github.com/jacpagan/practica/actions/runs/46761165841).
+- Source: `04c4f84523115f9e82fe8d76485ceb0b16a73108`.
+- Successful deployment: [run 46761749753](https://github.com/jacpagan/practica/actions/runs/46761749753).
 - Operational changes: [draft PR #43](https://github.com/jacpagan/practica/pull/43).
 - The home, Spanish, French and health pages pass HTTPS verification; HTTP
   redirects to HTTPS. All 20 deployed assets match their source SHA-256 hashes.
