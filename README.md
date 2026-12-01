@@ -25,26 +25,32 @@ python3 french/tools/build_data.py
 
 ## Hosting
 
-The public `jacpagan/verbs` repository is served by GitHub Pages from `main` at
-the repository root. `.nojekyll` keeps publication buildless; `CNAME` records
-the intended domain. No backend, paid API, or new AWS hosting is required.
+Production serves static files through a dedicated nginx virtual host on the
+existing shared AWS server, alongside the Puerto Rico and songwriting sites.
+GitHub Pages certificate issuance stalled despite valid DNS, so production
+uses the established shared-host deployment route and its own Let's Encrypt
+certificate instead. No new instance, container, database, or paid API is used.
 
-Configure `verbs.jpagan.com` in GitHub Pages before creating its Route 53
-record: `verbs` / `CNAME` / `jacpagan.github.io` / TTL 300. Enable Enforce HTTPS
-after GitHub provisions the certificate. Existing `jpagan.com` and
-`languages.jpagan.com` records are independent and should be preserved.
+The Route 53 record is `verbs` / `A` / the existing shared server address /
+TTL 300. Other domains' DNS and application configurations remain independent.
+Do not recreate the earlier GitHub Pages CNAME for the production hostname.
 
-AWS access is available through the existing production GitHub Actions OIDC
-role in `jacpagan/practica`, even when local AWS CLI credentials are invalid.
-The isolated `codex/verbs-dns` operational branch and
-[draft PR #42](https://github.com/jacpagan/practica/pull/42) record the exact
-inspect/apply operation for this CNAME. It creates only an absent record and
-refuses to overwrite a different target. It does not provision AWS hosting or
-change the existing application servers. Do not merge the branch-specific
-debug workflow over Practica's general debug workflow.
+AWS access uses the existing production GitHub Actions OIDC role in
+`jacpagan/practica`, even when local AWS CLI credentials are invalid. The
+isolated `codex/verbs-hosting` operational branch contains the installer,
+checksum manifest, DNS guard, and registered debug workflow override. It
+fetches the pinned public source, verifies every asset hash, validates nginx
+before reloading, and creates a separate automatically renewed certificate.
+Releases live under `/opt/verbs/releases/<source-commit>` with an atomic
+`current` symlink; `/health.json` reports the deployed source commit.
+Do not merge this branch-specific workflow over Practica's general debug
+workflow. The earlier CNAME-only operation in PR #42 is superseded.
 
 This checkout retains the original Spanish repository as `origin`. The
-`verbs` remote publishes this combined edition: `git push verbs HEAD:main`.
+`verbs` remote stores this combined edition: `git push verbs HEAD:main`.
+Production updates also require updating the pinned source commit and hashes
+in the hosting branch and dispatching its workflow; pushing source alone does
+not update the shared host.
 
 ## License
 
