@@ -33,7 +33,7 @@
       if (!form) return [];
       const spoken = formSpeech(form, locale, key, person, impersonal);
       if (locale !== 'es' || impersonal || key === 'imperative' || key === 'negativeImperative') return [spoken];
-      if (person === 2) return [spoken, spoken.replace(/\bél /, 'usted ')];
+      if (person === 2) return [spoken, spoken.replace('él ', 'usted ')];
       if (person === 5) return [spoken, spoken.replace(/\bellos /, 'ustedes ')];
       return [spoken];
     }).join('. ');
