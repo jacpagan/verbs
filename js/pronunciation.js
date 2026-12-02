@@ -28,7 +28,17 @@
     })[0] || null;
   }
 
-  const api = { cleanSpeech, formSpeech, chooseVoice };
+  function tenseSpeech(forms, locale, key, impersonal) {
+    return forms.flatMap((form, person) => {
+      if (!form) return [];
+      const spoken = formSpeech(form, locale, key, person, impersonal);
+      if (locale !== 'es' || impersonal || key === 'imperative' || key === 'negativeImperative') return [spoken];
+      if (person === 2) return [spoken, spoken.replace(/\bél /, 'usted ')];
+      if (person === 5) return [spoken, spoken.replace(/\bellos /, 'ustedes ')];
+      return [spoken];
+    }).join('. ');
+  }
+  const api = { cleanSpeech, formSpeech, chooseVoice, tenseSpeech };
 
   api.mount = function(win) {
     const doc = win.document, status = doc.getElementById('speech-status');

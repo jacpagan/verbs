@@ -125,12 +125,12 @@ document.addEventListener('DOMContentLoaded', function () {
             const label = tenseLabels[key] || key;
             const nativeLabel = label.split(' · ').slice(1).join(' · ') || label;
             const tenseIndex = voiceItems.length;
-            voiceItems.push({ id: key + ':label', display: nativeLabel,
-              spoken: globalThis.VerbAudio?.cleanSpeech(nativeLabel) || nativeLabel,
+            voiceItems.push({ id: key + ':label', display: nativeLabel + ": all forms",
+              spoken: globalThis.VerbAudio?.tenseSpeech(rootVerb[key], languageConfig.locale, key, languageConfig.impersonal?.includes(verbName)) || rootVerb[key].filter(Boolean).join(". "),
               context: 'Tense · ' + label.split(' · ')[0] });
             return `
               <tr>
-                <th scope="row" data-voice-row="${tenseIndex}"><div class="tense-label">${bilingual(label)}${speakButton(tenseIndex, nativeLabel)}</div></th>
+                <th scope="row" data-voice-row="${tenseIndex}"><div class="tense-label">${bilingual(label)}${speakButton(tenseIndex, "all forms: " + nativeLabel)}</div></th>
                 <td>${rootVerb[key].map((form, person) => {
                   if (!form) return '';
                   const subjects = key === 'imperative' || key === 'negativeImperative'

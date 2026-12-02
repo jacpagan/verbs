@@ -22,3 +22,9 @@ test('voice selection stays in the target language and prefers local voices', ()
   assert.equal(audio.chooseVoice([{ name: 'Español', lang: 'es_ES', localService: true }], 'es').name, 'Español');
 });
 
+
+test('tense audio reads forms in order, including usted and ustedes, and skips missing persons', () => {
+  assert.equal(audio.tenseSpeech(['soy','eres','es','somos','sois','son'], 'es', 'presentIndicative', false), 'yo soy. tú eres. él es. usted es. nosotros somos. vosotros sois. ellos son. ustedes son');
+  assert.equal(audio.tenseSpeech([null,null,'llueve',null,null,null], 'es', 'presentIndicative', true), 'llueve');
+  assert.equal(audio.tenseSpeech(['je suis','tu es','il/elle/on est'], 'fr', 'P', false), 'je suis. tu es. il est');
+});
